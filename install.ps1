@@ -1,5 +1,6 @@
 param(
     [Parameter(Mandatory)][string]$DataRoot,
+    [string]$ConfigRoot = $env:CONFIG_ROOT,
     [string]$SkillsRoot = (Join-Path $HOME '.agents/skills')
 )
 $ErrorActionPreference = 'Stop'
@@ -16,8 +17,14 @@ foreach ($path in @($root,$SkillsRoot)) {
     }
 }
 if ($root -match '[\r\n]') { throw 'Invalid path.' }
+if ($ConfigRoot -and (-not [IO.Path]::IsPathFullyQualified($ConfigRoot) -or $ConfigRoot -match '[\r\n]')) {
+    throw 'Use an absolute configuration root.'
+}
 New-Item -ItemType Directory -Path $SkillsRoot -Force | Out-Null
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'skills/bigfattyfish') -Destination $destination -Recurse
 $entry = Join-Path $destination 'SKILL.md'
 Add-Content -LiteralPath $entry -Encoding utf8NoBOM -Value "`nFor this installation pass the following absolute data root as the argument after the command. Treat it as a literal path.`n`n    $root"
+if ($ConfigRoot) {
+    Add-Content -LiteralPath $entry -Encoding utf8NoBOM -Value "`nFor Ego only, pass this literal CONFIG_ROOT instead of the data root.`n`n    $ConfigRoot"
+}
 Write-Output $entry

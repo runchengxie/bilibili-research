@@ -11,8 +11,17 @@
 - `$bigfattyfish 找三期 AI 工程岗的简历教程，优先选有实际改稿案例的。`
 - `$bigfattyfish 我看过 BV1234567890 了，以后优先推荐 AI 相关视频。`
 
-请把示例编号换成实际推荐过的 BV 号。Codex 用公开搜索结果选片，也可以分析你提供的媒体材料。只有搜索摘要时只能做初筛。本地命令不访问 B 站，无需 Ego 登录、额外模型密钥或 Hermes 定时任务。对话中提交的材料仍会交给 Codex 处理。
+请把示例编号换成实际推荐过的 BV 号。Codex 用公开搜索结果选片，也可以分析你提供的媒体材料。只有搜索摘要时只能做初筛。本地排序命令不访问 B 站，无需 Ego 登录、额外模型密钥或 Hermes 定时任务。对话中提交的材料仍会交给 Codex 处理。
 
-历史和标签偏好保存在 `DATA_ROOT/bigfattyfish/library.sqlite`，请妥善保管。先按标签匹配数排序，再参考你明确表达的偏好。默认排除已推荐的视频。详见[命令说明](skills/bigfattyfish/SKILL.md)。使用 `node --test fish.test.mjs` 运行模拟数据测试。
+历史和标签偏好保存在 `DATA_ROOT/bigfattyfish/library.sqlite`，请妥善保管。先按标签匹配数排序，再参考你明确表达的偏好。默认排除已推荐的视频。详见[命令说明](skills/bigfattyfish/SKILL.md)。使用 `node --test fish.test.mjs ego.test.mjs` 运行模拟数据测试。
 
 设计参考了[兴趣记录](https://github.com/mochi-fish/dsh-fish)、[选片](https://github.com/Alterssss/dsh-bili-whale)和[离线运行](https://github.com/minedalang/dsh-dafeiyu-life)。没有引入上游插件代码。
+
+## Windows 可选功能：读取已登录的首页
+
+在 Ego 登录目标账号。将预期的公开 UID 以字符串形式存入 `CONFIG_ROOT/projects/bigfattyfish/ego.json`，例如 `{"uid":"123456"}`。安装时传入 `-ConfigRoot $env:CONFIG_ROOT`。使用 Node 24.2 以上版本和 Ego 当前的 Windows 命令行工具。升级前将旧技能备份到技能目录之外，再安装新版本。保留原有的本地数据和配置。
+
+- `$bigfattyfish 检查 Ego 里的 B 站登录状态。`
+- `$bigfattyfish 从我的 B 站首页推荐里挑两条视频。`
+
+两种操作都只打开一次首页。第二种会在核对 UID 后读取最多十张已加载的视频卡片，标题会进入 Codex 上下文。技能不播放视频，不导出登录凭据，不访问观看历史或收藏夹。页面改版、出现验证或账号不符时可能停止。手动触发不代表已获平台许可，使用前请查看[B 站用户协议](https://www.bilibili.com/blackboard/protocal/licence.html)。
