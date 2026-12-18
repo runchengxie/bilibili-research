@@ -28,7 +28,7 @@ Both actions open one home page. Only the second reads up to ten loaded cards af
 
 ## Media analysis on Windows
 
-Install uv and pass `-ConfigRoot $env:CONFIG_ROOT` at skill installation. Set your key in `CONFIG_ROOT/projects/bigfattyfish/openai.json` using `{"api_key": ""}`. Restrict access to your account outside Git. Setup downloads no models.
+Install uv and pass `-ConfigRoot $env:CONFIG_ROOT` at skill installation. Set your key in `CONFIG_ROOT/shared/openai.json` using `{"api_key": ""}`. Restrict access to your account outside Git. Setup downloads no models.
 
 ```powershell
 ./skills/bigfattyfish/scripts/setup-media.ps1 -DataRoot $env:DATA_ROOT

@@ -72,7 +72,7 @@ class Evidence(unittest.TestCase):
         with wave.open(str(audio),"w") as out:
             out.setparams((1,2,16000,0,"NONE","NONE"))
             out.writeframes(bytes(31 * 32000))
-        path = self.root/"projects/bigfattyfish/openai.json"
+        path = self.root/"shared/openai.json"
         path.parent.mkdir(parents=True)
         path.write_text('{"api_key":""}')
         with self.assertRaisesRegex(ValueError,"missing_openai_api_key"):
