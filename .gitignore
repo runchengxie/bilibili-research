@@ -3,4 +3,10 @@
 .env*
 node_modules/
 *.local.json
+openai.json
+ego.json
+evidence/
+*.pem
+*.key
+.DS_Store
 __pycache__/

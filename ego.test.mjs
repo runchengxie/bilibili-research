@@ -4,7 +4,7 @@ import { runInNewContext } from 'node:vm'
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { readPage, request } from './skills/bigfattyfish/scripts/ego.mjs'
+import { readPage, request } from './skills/bilibili-research/scripts/ego.ts'
 
 function page({mode='home',href='https://www.bilibili.com/',avatar='https://space.bilibili.com/123',
   challenge=false,cards}={}) {
@@ -45,7 +45,7 @@ test('home returns at most ten distinct visible videos, strips tracking and unre
 test('one manually requested space, no arbitrary actions or injection, respect takeover',t=>{
   const root=mkdtempSync(join(tmpdir(),'fish-session-'))
   t.after(()=>rmSync(root,{recursive:true}))
-  const dir=join(root,'projects','bigfattyfish')
+  const dir=join(root,'projects','bilibili-research')
   mkdirSync(dir,{recursive:true})
   const bind=uid=>writeFileSync(join(dir,'ego.json'),JSON.stringify({uid}))
   const calls=[]
