@@ -25,3 +25,15 @@ Use Ego with the intended account. Store only the expected public UID as a strin
 - `$bigfattyfish Pick two videos from my signed-in homepage.`
 
 Both actions open one home page. Only the second reads up to ten loaded cards after checking the UID. Titles enter Codex context. No playback, session export, history or favorites access. A changed page, challenge or mismatch can stop the request. Manual invocation does not grant platform permission. Check [Bilibili's user agreement](https://www.bilibili.com/blackboard/protocal/licence.html) before use.
+
+## Local media on Windows
+
+Run `./skills/bigfattyfish/scripts/setup-media.ps1 -DataRoot $env:DATA_ROOT` with uv installed. It creates an isolated Python 3.11 environment, installs pinned direct dependencies and verifies the multilingual Whisper base weights. Only setup needs the network. Reuse [pysubs2](https://github.com/tkarabela/pysubs2), [faster-whisper](https://github.com/SYSTRAN/faster-whisper), [PyAV](https://github.com/PyAV-Org/PyAV) and [RapidOCR](https://github.com/RapidAI/RapidOCR) directly. No DSH host or site downloader is required.
+
+```powershell
+$py = Join-Path $env:DATA_ROOT 'bigfattyfish/media-env/Scripts/python.exe'
+& $py -B test_media.py
+& $py -B skills/bigfattyfish/scripts/media.py ./talk.mp4 --data-root $env:DATA_ROOT --language en
+```
+
+Supply local MP4, MKV, MOV, WebM, WAV, MP3, M4A, FLAC, OGG or UTF-8 SRT/VTT/ASS/SSA. Use --subtitle FILE to replace speech recognition. Use --frames-only for silent slides. The tool samples every 20 seconds up to 60 positions and skips near duplicates. It decodes audio in memory. Split very long recordings. Each run saves private screenshots, timeline and JSON under bigfattyfish/evidence. Review and remove them when no longer needed. The skill compares this evidence in Codex when requested. Text and images read into the conversation are processed by Codex. No automatic video retrieval. Recognition, sampling and terminology prompts can introduce errors.
