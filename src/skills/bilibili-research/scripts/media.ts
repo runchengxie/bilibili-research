@@ -75,20 +75,21 @@ function flags(args:string[]) {
     subtitle:{type:'string'}, media:{type:'string'}, language:{type:'string'}, glossary:{type:'string'},
     interval:{type:'string',default:'20'},limit:{type:'string',default:'60'},
     'frames-only':{type:'boolean'},'no-frames':{type:'boolean'},'no-ocr':{type:'boolean'},
-    cloud:{type:'boolean'}, 'metadata-only':{type:'boolean'}
+    cloud:{type:'boolean'}, offline:{type:'boolean'}, 'metadata-only':{type:'boolean'}
   }})
   const interval = Number(v.interval), limit = Number(v.limit)
   if (positionals.length !== 1 || (v['frames-only'] && v['no-frames'])) throw Error('invalid_request')
   if (!Number.isInteger(interval) || interval < 1 || interval > 86400 ||
       !Number.isInteger(limit) || limit < 1 || limit > 120) throw Error('invalid_sampling')
-  return {...v,interval,limit,input:positionals[0]}
+  if (v.offline && v.cloud) throw Error('conflicting_cloud_flags')
+  return {...v,cloud:!v.offline,interval,limit,input:positionals[0]}
 }
 
 type Options = ReturnType<typeof flags>
 type Frame = {at_ms:number,file:string,ocr:{text:string}[]}
 
 async function speech(file:string, tmp:string, opts:Options) {
-  if (!opts.cloud) throw Error('cloud_opt_in_required')
+  if (!opts.cloud) throw Error('offline_requires_subtitles_or_frames')
   const api = client(opts['config-root'])
   ffmpeg(file,['-map','0:a:0','-ac','1','-ar','16000','-c:a','pcm_s16le',
     '-f','segment','-segment_time','30','-segment_format','s16le',join(tmp,'%06d.pcm')])
@@ -143,6 +144,7 @@ async function sample(file:string,folder:string,opts:Options) {
 export async function prepare(args:string[]) {
   const opts = flags(args)
   const remote = /^(BV\w{10}$|https?:)/i.test(opts.input)
+  if (remote && opts.offline) throw Error('offline_requires_local_file')
   const page = remote ? await inspect(opts.input,opts.language) : undefined
   if (opts['metadata-only']) {
     if (!page) throw Error('expected_link')

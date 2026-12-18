@@ -37,7 +37,7 @@ export const catalog = {
       'Median export time fell 25% on one machine. The experiment tells us nothing about battery life.',
     modes: ['BV link', 'Subtitles', 'Video', 'Cloud audio'],
     hints: [
-      'This previews a public page. Remove --metadata-only and add --data-root "$HOME/data" to look for public captions. A listed language does not guarantee access to the transcript.',
+      'This previews a public page. Remove --metadata-only and add --data-root "$HOME/data" to look for public captions. If none are available, exposed audio may be sent to OpenAI for paid transcription. A listed language does not guarantee access to the transcript.',
       'Read UTF-8 SRT, VTT or Bilibili JSON/BCC files locally. ASS and SSA also work with FFmpeg.',
       'Install FFmpeg on PATH and supply your own video and captions. The tool samples frames locally. Use --no-frames to skip them.',
       'Use a recording you have permission to share. This sends audio to OpenAI and skips frames. Configure a key first. API charges may apply.',
@@ -45,7 +45,7 @@ export const catalog = {
     fallback:
       'If a page returns metadata only, attach captions with --subtitle or a recording with --media. The tool does not bypass login or playback restrictions.',
     settings:
-      'Cloud analysis is off by default. With --cloud, speech is sent in roughly 30-second chunks when captions are missing. Sampled frames are sent for text recognition even with captions unless you use --no-ocr or --no-frames.',
+      'Cloud analysis is on by default and may incur charges. For local files only, use --offline with captions or --frames-only. By default, speech is sent in roughly 30-second chunks when captions are missing. Sampled frames are sent for text recognition even with captions unless you use --no-ocr or --no-frames.',
     key: 'Set OPENAI_API_KEY or fill in the private file below. The environment variable takes priority. Limit file access to your account and never commit the key.',
     history:
       'Recommendations and explicit preferences stay in library.sqlite. The evidence directory contains a timeline, structured JSON and any screenshots. Review files before sharing. Codex processes content you bring into chat.',
@@ -93,7 +93,7 @@ export const catalog = {
       '这台电脑上的导出耗时中位数缩短了 25%。实验没测耗电量，无法判断续航是否改善。',
     modes: ['BV 链接', '字幕文件', '本地视频', '云端转写'],
     hints: [
-      '这条命令预览公开页面。删去 --metadata-only，改用 --data-root "$HOME/data" 可以尝试读取公开字幕。页面列出字幕语言时，正文仍可能不可用。',
+      '这条命令预览公开页面。删去 --metadata-only，改用 --data-root "$HOME/data" 可以尝试读取公开字幕。没有字幕时，公开音频可能会发给 OpenAI 进行付费转写。页面列出字幕语言时，正文仍可能不可用。',
       '本地直接读取 UTF-8 编码的 SRT、VTT 或 B 站 JSON、BCC 字幕。ASS 和 SSA 另需 FFmpeg。',
       '请将 FFmpeg 加入 PATH，并换成自己的视频和字幕。工具会在本地抽帧，加 --no-frames 可跳过。',
       '请使用有权分享的录音。这条命令将音频发给 OpenAI，跳过画面。需要先配置密钥，调用可能收费。',
@@ -101,7 +101,7 @@ export const catalog = {
     fallback:
       '如果链接只能返回标题和简介，可用 --subtitle 补充字幕，或用 --media 指定本地媒体。工具不会绕过登录或播放限制。',
     settings:
-      '默认关闭云端分析。启用 --cloud 后，缺少字幕时会按约 30 秒一段上传音频。即使已有字幕，采样画面也会送去识别文字。如需保留在本机，请加 --no-ocr 或 --no-frames。',
+      '默认开启云端分析，可能产生费用。仅在本机处理时加 --offline，并提供字幕或使用 --frames-only。默认模式下，缺少字幕时会按约 30 秒一段上传音频。即使已有字幕，采样画面也会送去识别文字。如需保留在本机，请加 --no-ocr 或 --no-frames。',
     key: '设置 OPENAI_API_KEY 或将密钥填入下面的私有文件。环境变量优先。请将文件权限限制为仅本人可用，不要把密钥提交到仓库。',
     history:
       '推荐和明确记录的偏好保存在 library.sqlite。分析目录里有时间线、JSON 和截图，分享前请检查内容。读入对话的材料会交给 Codex 处理。',
@@ -130,6 +130,6 @@ export const install =
 export const commands = [
   'BV1GJ411x7h7 --metadata-only',
   'examples/experiment.srt --data-root "$HOME/data"',
-  'talk.mp4 --subtitle talk.vtt --data-root "$HOME/data"',
-  'talk.mp4 --cloud --language zh --no-frames --data-root "$HOME/data" --config-root "$HOME/.config/bili"',
+  'talk.mp4 --offline --subtitle talk.vtt --data-root "$HOME/data"',
+  'talk.mp4 --language zh --no-frames --data-root "$HOME/data" --config-root "$HOME/.config/bili"',
 ].map((args) => 'node src/skills/bilibili-research/scripts/media.ts ' + args)

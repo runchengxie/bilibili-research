@@ -19,13 +19,13 @@ node src/install.ts --data-root "$HOME/data" --config-root "$HOME/.config/bili"
 ```sh
 node src/skills/bilibili-research/scripts/media.ts BV1GJ411x7h7 --metadata-only
 node src/skills/bilibili-research/scripts/media.ts examples/experiment.srt --data-root "$HOME/data"
-node src/skills/bilibili-research/scripts/media.ts talk.mp4 --subtitle talk.vtt --data-root "$HOME/data"
-node src/skills/bilibili-research/scripts/media.ts talk.mp4 --cloud --language zh --no-frames --data-root "$HOME/data" --config-root "$HOME/.config/bili"
+node src/skills/bilibili-research/scripts/media.ts talk.mp4 --offline --subtitle talk.vtt --data-root "$HOME/data"
+node src/skills/bilibili-research/scripts/media.ts talk.mp4 --language zh --no-frames --data-root "$HOME/data" --config-root "$HOME/.config/bili"
 ```
 
-- 可以传标准 HTTPS 视频链接或 BV 号，用 `?p=2` 指定分集。只看简介可加 `--metadata-only`，其他情况请指定数据根目录。链接可以搭配 `--subtitle FILE` 或 `--media FILE`，请核对附件和视频是否一致。工具先读指定字幕，再找页面直接提供的字幕。只有启用 `--cloud` 后才会尝试使用页面直接提供的音频流（上限 100 MB）。工具不调用私有播放器接口，也不跟随重定向。页面无法访问时可以单独传本地文件。
+- 可以传标准 HTTPS 视频链接或 BV 号，用 `?p=2` 指定分集。只看简介可加 `--metadata-only`，其他情况请指定数据根目录。链接可以搭配 `--subtitle FILE` 或 `--media FILE`，请核对附件和视频是否一致。工具先读指定字幕，再找页面直接提供的字幕。没有字幕时会尝试使用页面直接提供的音频流（上限 100 MB）。工具不调用私有播放器接口，也不跟随重定向。页面无法访问时可以单独传本地文件。
 - 本地支持 MP4、MOV、MKV、WebM、MP3、M4A、WAV、OGG 和 FLAC。无声视频用 `--frames-only`，只处理语音用 `--no-frames`，不上传截图用 `--no-ocr`。默认 `--interval 20 --limit 60`，即每隔 20 秒采样，最多取 60 个位置，可上调到 120 个。工具会跳过相似画面，可能漏掉短暂变化。引用数字前请核对 PNG 原图。
-- 云端功能可读取 `OPENAI_API_KEY`，也可以把密钥按 `{"api_key": ""}` 填入仅本人可访问的 `CONFIG_ROOT/shared/openai.json`。环境变量优先。仅处理有权分享的材料。加上 `--cloud` 后，如果没有字幕，工具会将音频按约 30 秒一段发给 gpt-transcribe。时间戳只标记分段，切分处可能丢字。可用 `--glossary` 提供术语。除非明确关闭，即使已有字幕，工具也会把采样画面发给 gpt-5.4-mini。每次请求都可能收费。读入对话的内容另由 Codex 处理。
+- 云端功能可读取 `OPENAI_API_KEY`，也可以把密钥按 `{"api_key": ""}` 填入仅本人可访问的 `CONFIG_ROOT/shared/openai.json`。环境变量优先。仅处理有权分享的材料。默认开启云端分析。加 `--offline` 后只接受本地文件，视频需配字幕或加 `--frames-only`。默认模式下如果没有字幕，工具会将音频按约 30 秒一段发给 gpt-transcribe。时间戳只标记分段，切分处可能丢字。可用 `--glossary` 提供术语。除非明确关闭，即使已有字幕，工具也会把采样画面发给 gpt-5.4-mini。每次请求都可能收费。读入对话的内容另由 Codex 处理。
 - 每次分析将 timeline.txt、evidence.json 和截图存入 `DATA_ROOT/bilibili-research/evidence`，不再需要时可自行清理。历史保存在 library.sqlite。若新目录不存在，工具会继续使用原来的 bigfattyfish 目录。数据和 Ego 配置分别判断，避免新旧目录同时存在。
 
 ## 可选首页功能与开发

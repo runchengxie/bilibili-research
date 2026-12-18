@@ -74,7 +74,7 @@ test('mock cloud audio, exact segment offsets and cleanup', async (t) => {
   const { root, run } = setup(t)
   const p = join(root, 'private.wav')
   ff('sine=duration=31', p)
-  await assert.rejects(run(p), /cloud_opt_in_required/)
+  await assert.rejects(run(p, '--offline'), /offline_requires_subtitles_or_frames/)
   let total = 0
   t.mock.method(
     globalThis,
@@ -94,7 +94,7 @@ test('mock cloud audio, exact segment offsets and cleanup', async (t) => {
       return Response.json({ text: 'hello' })
     },
   )
-  const r = await run(p, '--cloud', '--language', 'zh')
+  const r = await run(p, '--language', 'zh')
   assert.equal(total, 31000 * 32)
   assert.equal(r.segments, 2)
   assert.equal(data(r).segments[1].end_ms, 31000)
@@ -115,7 +115,7 @@ test('frames, sidecar, cap, deduplication and mocked OCR', async (t) => {
   )
   const s = join(root, 'demo.srt')
   writeFileSync(s, '1\n00:00:00,125 --> 00:00:01,000\nHi\n')
-  const r = await run(p, '--interval', '1', '--subtitle', s)
+  const r = await run(p, '--offline', '--interval', '1', '--subtitle', s)
   assert.equal(r.source, 'subtitle')
   assert.deepEqual(
     data(r).frames.map((x: { at_ms: number }) => x.at_ms),
@@ -193,4 +193,11 @@ test('public page, metadata fallback and direct subtitle', async (t) => {
     'http://i.hdslb.com',
   ])
     assert.throws(() => resource(x))
+})
+
+test('offline never contacts the public page or allows conflicting flags', async t => {
+  const { run } = setup(t)
+  t.mock.method(globalThis, 'fetch', () => assert.fail())
+  await assert.rejects(run('BV1234567890', '--offline'), /offline_requires_local_file/)
+  await assert.rejects(run('BV1234567890', '--cloud', '--offline'), /conflicting_cloud_flags/)
 })

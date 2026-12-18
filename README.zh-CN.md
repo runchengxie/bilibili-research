@@ -24,7 +24,7 @@
 
 > $bilibili-research 比较这两个视频，标出每个观点对应的证据和时间戳，列出双方都没验证的问题。
 
-本地媒体处理需要 FFmpeg。OpenAI 转写和画面识别需要明确启用云端处理，可能产生费用。读取已登录的首页需要 Windows 和 Ego。
+本地媒体处理需要 FFmpeg。默认启用 OpenAI 转写和画面识别，可能产生费用。仅在本机读取字幕或抽帧时可加 `--offline`。读取已登录的首页需要 Windows 和 Ego。
 
 [安装、命令和隐私说明](docs/usage.zh-CN.md) · [技能说明](src/skills/bilibili-research/SKILL.md) · [MIT 许可](LICENSE)
 
