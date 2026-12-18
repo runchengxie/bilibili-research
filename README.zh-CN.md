@@ -28,7 +28,7 @@
 
 ## Windows 媒体分析
 
-安装 uv，安装技能时传入 `-ConfigRoot $env:CONFIG_ROOT`。在仓库外创建仅本人可读写的 `CONFIG_ROOT/projects/bigfattyfish/openai.json`，按 `{"api_key": ""}` 填入密钥。安装过程不下载模型。
+安装 uv，安装技能时传入 `-ConfigRoot $env:CONFIG_ROOT`。在仓库外创建仅本人可读写的 `CONFIG_ROOT/shared/openai.json`，按 `{"api_key": ""}` 填入密钥。安装过程不下载模型。
 
 ```powershell
 ./skills/bigfattyfish/scripts/setup-media.ps1 -DataRoot $env:DATA_ROOT

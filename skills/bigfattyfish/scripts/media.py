@@ -51,7 +51,7 @@ def container(path):
 def api_key(config_root):
     if not config_root or not Path(config_root).is_absolute():
         raise ValueError("absolute_config_root_required")
-    path = Path(config_root) / "projects/bigfattyfish/openai.json"
+    path = Path(config_root) / "shared/openai.json"
     try:
         key = json.loads(path.read_text(encoding="utf-8-sig"))["api_key"]
     except (OSError, ValueError, TypeError, KeyError):
