@@ -7,7 +7,7 @@
 ```sh
 git clone https://github.com/runchengxie/bilibili-research.git
 cd bilibili-research
-node install.ts --data-root "$HOME/data" --config-root "$HOME/.config/bili"
+node src/install.ts --data-root "$HOME/data" --config-root "$HOME/.config/bili"
 ```
 
 安装器将技能复制到 `~/.agents/skills/bilibili-research`，仅在安装副本里记录路径。可用 `--skills-root` 指定其他位置。升级前将旧技能备份到技能目录外，保留原有数据库和配置。重启 Codex 后明确调用技能。
@@ -17,10 +17,10 @@ node install.ts --data-root "$HOME/data" --config-root "$HOME/.config/bili"
 音视频和 ASS、SSA 需要 PATH 中有 FFmpeg。单独处理 SRT、VTT、B 站 JSON 或 BCC 字幕只需要 Node。字幕使用 UTF-8。以下命令在仓库根目录运行，后两条需要自备文件。
 
 ```sh
-node skills/bilibili-research/scripts/media.ts BV1GJ411x7h7 --metadata-only
-node skills/bilibili-research/scripts/media.ts examples/experiment.srt --data-root "$HOME/data"
-node skills/bilibili-research/scripts/media.ts talk.mp4 --subtitle talk.vtt --data-root "$HOME/data"
-node skills/bilibili-research/scripts/media.ts talk.mp4 --cloud --language zh --no-frames --data-root "$HOME/data" --config-root "$HOME/.config/bili"
+node src/skills/bilibili-research/scripts/media.ts BV1GJ411x7h7 --metadata-only
+node src/skills/bilibili-research/scripts/media.ts examples/experiment.srt --data-root "$HOME/data"
+node src/skills/bilibili-research/scripts/media.ts talk.mp4 --subtitle talk.vtt --data-root "$HOME/data"
+node src/skills/bilibili-research/scripts/media.ts talk.mp4 --cloud --language zh --no-frames --data-root "$HOME/data" --config-root "$HOME/.config/bili"
 ```
 
 - 可以传标准 HTTPS 视频链接或 BV 号，用 `?p=2` 指定分集。只看简介可加 `--metadata-only`，其他情况请指定数据根目录。链接可以搭配 `--subtitle FILE` 或 `--media FILE`，请核对附件和视频是否一致。工具先读指定字幕，再找页面直接提供的字幕。只有启用 `--cloud` 后才会尝试使用页面直接提供的音频流（上限 100 MB）。工具不调用私有播放器接口，也不跟随重定向。页面无法访问时可以单独传本地文件。
@@ -32,4 +32,8 @@ node skills/bilibili-research/scripts/media.ts talk.mp4 --cloud --language zh --
 
 Windows 用户可安装 Ego，在 `CONFIG_ROOT/projects/bilibili-research/ego.json` 中按 `{"uid":"123456"}` 绑定自己的公开 UID。可以让技能核对账号，或从首页可见的最多十张卡片中选片。标题会进入对话。账号不符或遇到验证时停止。工具不导出观看历史，也不参与互动。请查阅[B 站用户协议](https://www.bilibili.com/blackboard/protocal/licence.html)。
 
-本地排序和反馈见 [JSON 命令说明](../skills/bilibili-research/SKILL.md)。开发验证依次运行 `npm ci --ignore-scripts`、`npm run check`、`npm test`、`npm run demo`。测试使用合成媒体和模拟网络响应。
+本地排序和反馈见 [JSON 命令说明](../src/skills/bilibili-research/SKILL.md)。开发验证依次运行 `npm ci --ignore-scripts`、`npm run check`、`npm test`、`npm run demo`。测试使用合成媒体和模拟网络响应。
+
+## 文档站
+
+在仓库根目录运行 `npm run docs:dev` 预览 Astro 站点，运行 `npm run docs:build` 生成 `site/dist`。页面和中英文文案放在 `site/src`，构建配置放在 `config`。主分支更新后，GitHub Actions 将静态文件发布到[文档站](https://runchengxie.github.io/bilibili-research/zh/)。

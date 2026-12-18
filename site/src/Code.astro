@@ -1,0 +1,7 @@
+---
+const {text,label='Shell',t} = Astro.props
+---
+<div class="code">
+  <div><span>{label}</span><button data-copy data-success={t.copied} data-failed={t.failed}><svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2"/><path d="M12 5V4Q12 2 10 2H4Q2 2 2 4V11Q2 13 5 13"/></svg><span aria-live="polite">{t.copy}</span></button></div>
+  <pre><code>{text}</code></pre>
+</div>

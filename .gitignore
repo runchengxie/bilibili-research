@@ -10,3 +10,6 @@ evidence/
 *.key
 .DS_Store
 __pycache__/
+site/.astro/
+site/dist/
+.astro/

@@ -1,0 +1,65 @@
+---
+import Whale from '../Whale.astro'
+import Code from '../Code.astro'
+import { catalog, ids, install, commands, repo } from '../catalog'
+import '../style.css'
+import sample from '../../../examples/experiment.srt?raw'
+export function getStaticPaths() { return [{params:{lang:undefined}},{params:{lang:'zh'}}] }
+const zh = Astro.params.lang === 'zh'
+const t = catalog[zh?'zh':'en']
+const base = import.meta.env.BASE_URL
+const lines = sample.trim().split(/\r?\n\r?\n/).map(block=>block.split(/\r?\n/))
+---
+<!doctype html>
+<html lang={zh?'zh-CN':'en'}>
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{t.guide} · Bilibili Research</title>
+  <meta name="description" content={t.intro}/>
+  <link rel="icon" href={base+'mark.svg'}/>
+  <script is:inline>
+    try { document.documentElement.dataset.theme=localStorage.getItem('bili-research-theme')||'system' } catch {}
+  </script>
+</head>
+<body id="top">
+  <header><div class="bar wrap">
+    <a class="brand" href="#top"><img src={base+'mark.svg'} alt="" width="34" height="34"/>Bilibili Research</a>
+    <nav aria-label={t.guide}>
+      <a id="locale" href={zh?base:base+'zh/'} hreflang={zh?'en':'zh-CN'}>{t.lang}</a>
+      <label class="theme">
+        <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+        <select aria-label={t.theme}>{['system','light','dark'].map((value,i)=><option value={value}>{t.themes[i]}</option>)}</select>
+      </label>
+      <a class="github" href={repo} aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" width="21" height="21" aria-hidden="true"><path d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.67-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.6-1.22-1.6-1-.68.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.51 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.52.23 2.64.12 2.92.7.77 1.12 1.76 1.12 2.96 0 4.23-2.58 5.16-5.03 5.43.4.34.75 1 .75 2.03v3.02c0 .3.2.64.76.53A11 11 0 0 0 12 1"/></svg><span>GitHub</span></a>
+    </nav>
+  </div></header>
+  <main class="wrap">
+    <div class="hero">
+      <div class="intro"><small>{t.eyebrow} <b> / </b> {t.guide}</small>
+      <h1>{t.title}</h1><p>{t.intro}</p>
+      <div class="actions"><a class="primary" href="#start">{t.start} ↓</a><a href="#demo">{t.demo} →</a></div></div>
+      <Whale/>
+    </div>
+    <div class="layout">
+      <aside><small>{t.toc}</small>{ids.map((id,i)=><a href={'#'+id}><span>0{i+1}</span>{t.sections[i]}</a>)}</aside>
+      <article>
+        <section id="start"><h2>{t.sections[0]}</h2><p>{t.setup}</p><Code text={install} t={t}/>
+        <p>{t.restart}</p><Code text={t.prompt} label="Codex" t={t}/><p>{t.upgrade}</p></section>
+        <section id="demo"><h2>{t.sections[1]}</h2><p>{t.offline}</p><Code text="node src/demo.ts" t={t}/>
+        <div class="timeline"><small>{t.example}</small>{lines.map(([,time,text])=><div><time>{time.slice(0,12).replace(',','.')}</time><span>{text}</span></div>)}</div>
+        <p>{t.takeaway}</p></section>
+        <section id="video"><h2>{t.sections[2]}</h2>
+          <div class="modes">{t.modes.map((mode,i)=><button data-mode={i} aria-pressed={i===0?'true':'false'}>{mode}</button>)}</div>
+          {commands.map((command,i)=><div data-panel={i} hidden={i!==0}><p>{t.hints[i]}</p><Code text={command} t={t}/></div>)}
+          <p>{t.fallback}</p></section>
+        <section id="openai"><h2>{t.sections[3]}</h2><p>{t.settings}</p><p>{t.key}</p>
+        <Code t={t} label="CONFIG_ROOT/shared/openai.json" text={'{"api_key": ""}'}/></section>
+        <section id="history"><h2>{t.sections[4]}</h2><p>{t.history}</p><p>{t.legacy}</p><a class="link" href={repo+'/blob/main/docs/usage'+(zh?'.zh-CN':'')+'.md'}>{t.more} ↗</a></section>
+        <section id="development"><h2>{t.sections[5]}</h2><p>{t.dev}</p>
+        <Code t={t} text={'npm ci\nnpm run check\nnpm test\nnpm run docs:dev'}/></section>
+      </article>
+    </div>
+  </main>
+  <footer class="wrap"><a href={repo}>{t.source} ↗</a><a href={repo+'/blob/main/LICENSE'}>MIT</a><a href="#top">{t.top} ↑</a></footer>
+  <script>import '../controls.ts'</script>
+</body></html>

@@ -12,7 +12,8 @@
     "skipLibCheck": true
   },
   "include": [
-    "*.ts",
-    "skills/**/*.ts"
+    "../src/**/*.ts",
+    "../site/src/**/*.ts",
+    "astro.config.ts"
   ]
 }

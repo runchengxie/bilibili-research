@@ -7,7 +7,7 @@ Use Node.js 24.2+ on Windows, macOS or Linux. Choose absolute private paths outs
 ```sh
 git clone https://github.com/runchengxie/bilibili-research.git
 cd bilibili-research
-node install.ts --data-root "$HOME/data" --config-root "$HOME/.config/bili"
+node src/install.ts --data-root "$HOME/data" --config-root "$HOME/.config/bili"
 ```
 
 The installer copies the skill to `~/.agents/skills/bilibili-research` and records paths only in the installed copy. Override with `--skills-root`. Move an existing installation out of the skills directory before upgrading. Keep the library and configuration in place. Restart Codex. Only explicit requests invoke the skill.
@@ -17,10 +17,10 @@ The installer copies the skill to `~/.agents/skills/bilibili-research` and recor
 Install FFmpeg on PATH for audio, video and ASS/SSA. Standalone SRT, VTT and Bilibili JSON/BCC use only Node. Use UTF-8. Run these from the checkout. The last two require your own files.
 
 ```sh
-node skills/bilibili-research/scripts/media.ts BV1GJ411x7h7 --metadata-only
-node skills/bilibili-research/scripts/media.ts examples/experiment.srt --data-root "$HOME/data"
-node skills/bilibili-research/scripts/media.ts talk.mp4 --subtitle talk.vtt --data-root "$HOME/data"
-node skills/bilibili-research/scripts/media.ts talk.mp4 --cloud --language zh --no-frames --data-root "$HOME/data" --config-root "$HOME/.config/bili"
+node src/skills/bilibili-research/scripts/media.ts BV1GJ411x7h7 --metadata-only
+node src/skills/bilibili-research/scripts/media.ts examples/experiment.srt --data-root "$HOME/data"
+node src/skills/bilibili-research/scripts/media.ts talk.mp4 --subtitle talk.vtt --data-root "$HOME/data"
+node src/skills/bilibili-research/scripts/media.ts talk.mp4 --cloud --language zh --no-frames --data-root "$HOME/data" --config-root "$HOME/.config/bili"
 ```
 
 - Pass a canonical HTTPS video link or BV ID, optionally with `?p=2`. Use `--metadata-only` for previews. Otherwise supply a data root. A link can also take `--subtitle FILE` or `--media FILE`. Check that the attachment matches the video. The tool prefers supplied captions, then directly exposed subtitles. Only with `--cloud` can it use a directly exposed audio stream (100 MB cap). It does not call private player endpoints or follow redirects. If the page is unavailable, try a local file alone.
@@ -32,4 +32,8 @@ node skills/bilibili-research/scripts/media.ts talk.mp4 --cloud --language zh --
 
 For the Windows Ego helper, install Ego and bind the intended public UID in `CONFIG_ROOT/projects/bilibili-research/ego.json` as `{"uid":"123456"}`. Ask the skill to check the account or shortlist up to ten visible homepage cards. Titles enter chat. Stop on a mismatch or challenge. No history export or social actions. Review [Bilibili's terms](https://www.bilibili.com/blackboard/protocal/licence.html).
 
-See the [JSON command contract](../skills/bilibili-research/SKILL.md) for local ranking and feedback. Run `npm ci --ignore-scripts`, `npm run check`, `npm test` and `npm run demo`. Tests use synthetic media and mocked network responses.
+See the [JSON command contract](../src/skills/bilibili-research/SKILL.md) for local ranking and feedback. Run `npm ci --ignore-scripts`, `npm run check`, `npm test` and `npm run demo`. Tests use synthetic media and mocked network responses.
+
+## Documentation site
+
+Run `npm run docs:dev` from the repository root for the Astro preview. Use `npm run docs:build` to generate `site/dist`. Pages and translations live in `site/src`, with build settings in `config`. GitHub Actions publishes the [documentation site](https://runchengxie.github.io/bilibili-research/) on updates to main.

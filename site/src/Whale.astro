@@ -1,0 +1,28 @@
+<svg class="scene" viewBox="0 0 480 320" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="sea" x2=".3" y2="1"><stop stop-color="#58dbbf"/><stop offset="1" stop-color="#0a6f74"/></linearGradient>
+    <linearGradient id="back" x2=".3" y2="1"><stop stop-color="#247280"/><stop offset="1" stop-color="#113d50"/></linearGradient>
+    <clipPath id="body"><path d="M71 175C52 115 115 78 190 99C265 119 292 208 378 129C383 151 347 221 264 239C183 257 90 229 71 175Z"/></clipPath>
+  </defs>
+  <circle cx="268" cy="159" r="129" fill="none" stroke="currentColor" opacity=".22" stroke-dasharray="2 6"/>
+  <circle cx="279" cy="140" r="103" fill="#ffc789"/>
+  <path d="M0 245Q95 212 215 244T480 210V320H0Z" fill="url(#sea)" opacity=".6"/>
+  <path d="M0 270Q90 238 198 257T480 237V320H0Z" fill="url(#sea)"/>
+  <g transform="rotate(-10 230 160)">
+    <path d="M369 147Q353 124 326 117Q310 112 300 80C325 88 352 74 369 109Q389 74 430 88C412 94 416 122 389 128Q382 132 375 151Z" fill="url(#back)"/>
+    <g clip-path="url(#body)">
+      <path fill="url(#back)" d="M50 80H390V260H50z"/>
+      <path d="M62 165Q132 196 203 202T358 175L276 275H65Z" fill="#c8f1df"/>
+      {Array.from({length:12},(_,i)=><path d={`M${76+i*14} ${170+i*3.4} q2 40 47 65`} stroke="#78bfb6" stroke-width="2" fill="none"/>)}
+      <path d="M68 166Q99 179 131 172" stroke="#092e42" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="128" cy="144" r="8" fill="#082839"/><circle cx="130" cy="142" r="3" fill="white"/>
+      <ellipse cx="144" cy="159" rx="9" ry="4" fill="#ff996c"/>
+      <path d="M91 114Q132 82 193 108" stroke="#70cabe" opacity=".5" stroke-width="5" stroke-linecap="round"/>
+      {Array.from({length:14},(_,i)=><circle cx={214+i*6} cy={132+i*3+9*Math.sin(i*4)} r={2+i%3} fill="#71caba" opacity=".55"/>)}
+    </g>
+    <path d="M184 182Q218 179 264 231Q208 237 184 182" fill="#123847"/>
+    <path d="M153 78Q140 48 119 55M167 80Q182 47 202 60M157 61L155 43" stroke="#29aea9" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <g stroke="currentColor" opacity=".65" stroke-width="2" stroke-linecap="round"><path d="M63 90h14m-7-7v14M428 164h14m-7-7v14M225 38h10m-5-5v10"/><circle cx="47" cy="136" r="5"/><circle cx="410" cy="200" r="4"/></g>
+  <g stroke="white" opacity=".65" stroke-linecap="round"><path d="M122 279h55m9 0h11m72 17h63m31-31h49" stroke-width="3"/></g>
+</svg>
