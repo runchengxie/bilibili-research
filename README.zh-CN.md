@@ -1,6 +1,6 @@
 # Bilibili Research · 小肥鱼
 
-[English](README.md)
+[English](README.md) · [在线文档](https://runchengxie.github.io/bilibili-research/zh/)
 
 小肥鱼是一个用来比较 B 站视频的 Codex 技能。给它 BV 号、视频链接、字幕或录音，它会区分讲者的观点和支撑观点的证据。推荐记录保存在本机 SQLite 数据库里。
 
@@ -8,7 +8,7 @@
 
 ## 离线演示
 
-安装 Node.js 24.2 以上版本，在仓库根目录运行 `node demo.ts`。无需 Python、API 密钥或 B 站账号，也不用安装 npm 依赖。[演示字幕](examples/experiment.srt)是虚构的实验记录，输出如下。
+安装 Node.js 24.2 以上版本，在仓库根目录运行 `node src/demo.ts`。无需 Python、API 密钥或 B 站账号，也不用安装 npm 依赖。[演示字幕](examples/experiment.srt)是虚构的实验记录，输出如下。
 
 ```text
 [00:00:01.250] subtitle | We timed the same export five times with each setting.
@@ -20,12 +20,12 @@
 
 ## 安装
 
-将 `DATA_ROOT` 设为 Git 仓库外的私人目录，使用绝对路径。运行 `node install.ts`，打开新的 Codex 会话后就可以提出请求。
+将 `DATA_ROOT` 设为 Git 仓库外的私人目录，使用绝对路径。运行 `node src/install.ts`，打开新的 Codex 会话后就可以提出请求。
 
 > $bilibili-research 比较这两个视频，标出每个观点对应的证据和时间戳，列出双方都没验证的问题。
 
 本地媒体处理需要 FFmpeg。OpenAI 转写和画面识别需要明确启用云端处理，可能产生费用。读取已登录的首页需要 Windows 和 Ego。
 
-[安装、命令和隐私说明](docs/usage.zh-CN.md) · [技能说明](skills/bilibili-research/SKILL.md) · [MIT 许可](LICENSE)
+[安装、命令和隐私说明](docs/usage.zh-CN.md) · [技能说明](src/skills/bilibili-research/SKILL.md) · [MIT 许可](LICENSE)
 
 设计参考了[兴趣记录](https://github.com/mochi-fish/dsh-fish)、[选片](https://github.com/Alterssss/dsh-bili-whale)和[离线运行](https://github.com/minedalang/dsh-dafeiyu-life)。未引入上游插件代码。

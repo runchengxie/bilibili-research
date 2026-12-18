@@ -19,7 +19,7 @@ for (const path of [data,skills,config]) {
     dir = dirname(dir)
   }
   for (let p=realpathSync(dir); ; p=dirname(p)) {
-    if (p===import.meta.dirname || existsSync(join(p,'.git'))) throw Error('choose_storage_outside_git')
+    if (p===dirname(import.meta.dirname) || existsSync(join(p,'.git'))) throw Error('choose_storage_outside_git')
     if (p===dirname(p)) break
   }
 }

@@ -1,6 +1,6 @@
 # Bilibili Research · 小肥鱼
 
-[简体中文](README.zh-CN.md)
+[简体中文](README.zh-CN.md) · [Documentation](https://runchengxie.github.io/bilibili-research/)
 
 A Codex skill for comparing Bilibili videos. Give it a BV link, a subtitle file or a recording. It separates the speaker's claims from the evidence and keeps recommendations in a local SQLite library.
 
@@ -8,7 +8,7 @@ A Codex skill for comparing Bilibili videos. Give it a BV link, a subtitle file 
 
 ## Try the offline demo
 
-From a checkout with Node.js 24.2+ run `node demo.ts`. No Python, API key, npm installation or Bilibili account is needed. The [synthetic example](examples/experiment.srt) yields this timeline.
+From a checkout with Node.js 24.2+ run `node src/demo.ts`. No Python, API key, npm installation or Bilibili account is needed. The [synthetic example](examples/experiment.srt) yields this timeline.
 
 ```text
 [00:00:01.250] subtitle | We timed the same export five times with each setting.
@@ -20,12 +20,12 @@ An evidence-based reading is that median export time fell 25% on one laptop. The
 
 ## Install
 
-Set `DATA_ROOT` to a private absolute path outside Git and run `node install.ts`. Start a new Codex session and ask, for example,
+Set `DATA_ROOT` to a private absolute path outside Git and run `node src/install.ts`. Start a new Codex session and ask, for example,
 
 > $bilibili-research Compare these two videos. Cite timestamps for the evidence behind each claim and flag anything neither speaker tested.
 
 FFmpeg handles local media. OpenAI transcription and frame OCR require explicit cloud opt-in and can incur charges. The optional signed-in homepage helper requires Ego on Windows.
 
-[Setup, commands and privacy](docs/usage.md) · [Skill instructions](skills/bilibili-research/SKILL.md) · [MIT license](LICENSE)
+[Setup, commands and privacy](docs/usage.md) · [Skill instructions](src/skills/bilibili-research/SKILL.md) · [MIT license](LICENSE)
 
 Inspired by [interest tracking](https://github.com/mochi-fish/dsh-fish), [selection](https://github.com/Alterssss/dsh-bili-whale) and [offline operation](https://github.com/minedalang/dsh-dafeiyu-life). No upstream plugin code is bundled.
