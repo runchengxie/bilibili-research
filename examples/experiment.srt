@@ -1,0 +1,11 @@
+1
+00:00:01,250 --> 00:00:05,000
+We timed the same export five times with each setting.
+
+2
+00:00:08,000 --> 00:00:12,500
+The median dropped from 12 seconds to 9 seconds.
+
+3
+00:00:15,000 --> 00:00:19,000
+All runs used one laptop. We did not measure battery use.

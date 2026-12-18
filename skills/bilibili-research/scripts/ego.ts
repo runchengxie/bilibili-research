@@ -1,3 +1,4 @@
+import { projectDir } from './paths.ts'
 import { spawnSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
@@ -5,13 +6,13 @@ import { isAbsolute, join } from 'node:path'
 import { randomUUID } from 'node:crypto'
 
 // Runs as a self-contained function in Ego's page context.
-export function readPage({ uid, mode }) {
+export function readPage({ uid, mode }: {uid:string, mode:string}) {
   if (location.href !== 'https://www.bilibili.com/' ||
       document.querySelector('.geetest_panel, .bili-captcha, iframe[src*="captcha"]') ||
       /captcha|验证|访问受限|访问异常|412|429/i.test(document.title)) {
     return { status: 'restricted' }
   }
-  const avatars = document.querySelectorAll('a.header-entry-avatar')
+  const avatars = document.querySelectorAll<HTMLAnchorElement>('a.header-entry-avatar')
   if (avatars.length !== 1) return { status: 'session_unverified' }
   const profile = new URL(avatars[0].href)
   if (profile.origin !== 'https://space.bilibili.com' ||
@@ -21,9 +22,9 @@ export function readPage({ uid, mode }) {
   if (mode === 'status') return { status: 'matched' }
   if (mode !== 'home') return { status: 'unsupported' }
   const items = new Map()
-  for (const link of document.querySelectorAll('h3.bili-video-card__info--tit a')) {
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('h3.bili-video-card__info--tit a')) {
     const match = /^https:\/\/www\.bilibili\.com\/video\/(BV[A-Za-z0-9]{10})\/?(?:[?#]|$)/.exec(link.href)
-    const title = link.textContent.replace(/[\x00-\x1f]+/g,' ').trim().slice(0,200)
+    const title = (link.textContent ?? '').replace(/[\x00-\x1f]+/g,' ').trim().slice(0,200)
     if (!match || !title || !link.getClientRects().length) continue
     const bv = match[1]
     items.set(bv,{ bv,title,source:'metadata' })
@@ -32,7 +33,12 @@ export function readPage({ uid, mode }) {
   return items.size ? { status:'matched',items:[...items.values()] } : { status:'no_cards' }
 }
 
-export async function inspect(task, uid, mode) {
+type Task = {page(id:string): {
+  goto(url:string):Promise<unknown>
+  waitForFunction(fn:()=>boolean,arg:undefined,options:{timeout:number}):Promise<unknown>
+  evaluate(fn:typeof readPage,input:{uid:string,mode:string}):Promise<unknown>
+}}
+export async function inspect(task:Task, uid:string, mode:string) {
   const page = task.page('p1')
   await page.goto('https://www.bilibili.com/')
   await page.waitForFunction(() => document.querySelector('a.header-entry-avatar') !== null ||
@@ -40,11 +46,11 @@ export async function inspect(task, uid, mode) {
   return page.evaluate(readPage,{uid,mode})
 }
 
-export function request(args, invoke) {
+export function request(args:string[], invoke:(code:string)=>string) {
   const [mode, root] = args
   if (args.length !== 2 || !['status','home'].includes(mode) || !isAbsolute(root))
     throw Error('invalid_request')
-  const { uid } = JSON.parse(readFileSync(join(root,'projects','bigfattyfish','ego.json'),'utf8'))
+  const { uid } = JSON.parse(readFileSync(join(projectDir(join(root,'projects')),'ego.json'),'utf8'))
   if (typeof uid !== 'string' || !/^[1-9]\d{0,19}$/.test(uid)) throw Error('invalid_binding')
   const name = 'Fish ' + randomUUID()
   const moduleUrl = import.meta.url.replaceAll("'",'%27')
@@ -71,7 +77,7 @@ if (import.meta.main) {
     if (result.status !== 'matched') process.exitCode = 1
   } catch (e) {
     const safe = ['invalid_request','invalid_binding','session_unverified']
-    console.error(JSON.stringify({status:safe.includes(e.message)?e.message:'ego_or_config_unavailable'}))
+    console.error(JSON.stringify({status:e instanceof Error && safe.includes(e.message)?e.message:'ego_or_config_unavailable'}))
     process.exitCode = 1
   }
 }

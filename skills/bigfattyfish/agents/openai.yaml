@@ -1,6 +1,0 @@
-interface:
-  display_name: "Bigfattyfish · 小肥鱼"
-  short_description: "Find and compare Bilibili videos on request with local history"
-  default_prompt: "Use $bigfattyfish to shortlist Bilibili videos for my topic and explain the evidence."
-policy:
-  allow_implicit_invocation: false

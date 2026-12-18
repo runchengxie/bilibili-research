@@ -1,0 +1,6 @@
+interface:
+  display_name: "Bilibili Research · 小肥鱼"
+  short_description: "Compare videos using timestamped evidence and local history"
+  default_prompt: "Use $bilibili-research to compare these videos and cite the evidence for each claim."
+policy:
+  allow_implicit_invocation: false

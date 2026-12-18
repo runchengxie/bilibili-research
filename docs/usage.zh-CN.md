@@ -1,0 +1,35 @@
+# 小肥鱼使用说明
+
+[English](usage.md)
+
+在 Windows、macOS 或 Linux 上使用 Node.js 24.2 以上版本。以下命令适用于 PowerShell 7 和 POSIX shell。数据目录 DATA_ROOT 和配置目录 CONFIG_ROOT 都要用仓库外的私人绝对路径。如果已有共享配置，请换成现有的根目录。
+
+```sh
+git clone https://github.com/runchengxie/bilibili-research.git
+cd bilibili-research
+node install.ts --data-root "$HOME/data" --config-root "$HOME/.config/bili"
+```
+
+安装器将技能复制到 `~/.agents/skills/bilibili-research`，仅在安装副本里记录路径。可用 `--skills-root` 指定其他位置。升级前将旧技能备份到技能目录外，保留原有数据库和配置。重启 Codex 后明确调用技能。
+
+## 命令
+
+音视频和 ASS、SSA 需要 PATH 中有 FFmpeg。单独处理 SRT、VTT、B 站 JSON 或 BCC 字幕只需要 Node。字幕使用 UTF-8。以下命令在仓库根目录运行，后两条需要自备文件。
+
+```sh
+node skills/bilibili-research/scripts/media.ts BV1GJ411x7h7 --metadata-only
+node skills/bilibili-research/scripts/media.ts examples/experiment.srt --data-root "$HOME/data"
+node skills/bilibili-research/scripts/media.ts talk.mp4 --subtitle talk.vtt --data-root "$HOME/data"
+node skills/bilibili-research/scripts/media.ts talk.mp4 --cloud --language zh --no-frames --data-root "$HOME/data" --config-root "$HOME/.config/bili"
+```
+
+- 可以传标准 HTTPS 视频链接或 BV 号，用 `?p=2` 指定分集。只看简介可加 `--metadata-only`，其他情况请指定数据根目录。链接可以搭配 `--subtitle FILE` 或 `--media FILE`，请核对附件和视频是否一致。工具先读指定字幕，再找页面直接提供的字幕。只有启用 `--cloud` 后才会尝试使用页面直接提供的音频流（上限 100 MB）。工具不调用私有播放器接口，也不跟随重定向。页面无法访问时可以单独传本地文件。
+- 本地支持 MP4、MOV、MKV、WebM、MP3、M4A、WAV、OGG 和 FLAC。无声视频用 `--frames-only`，只处理语音用 `--no-frames`，不上传截图用 `--no-ocr`。默认 `--interval 20 --limit 60`，即每隔 20 秒采样，最多取 60 个位置，可上调到 120 个。工具会跳过相似画面，可能漏掉短暂变化。引用数字前请核对 PNG 原图。
+- 云端功能可读取 `OPENAI_API_KEY`，也可以把密钥按 `{"api_key": ""}` 填入仅本人可访问的 `CONFIG_ROOT/shared/openai.json`。环境变量优先。仅处理有权分享的材料。加上 `--cloud` 后，如果没有字幕，工具会将音频按约 30 秒一段发给 gpt-transcribe。时间戳只标记分段，切分处可能丢字。可用 `--glossary` 提供术语。除非明确关闭，即使已有字幕，工具也会把采样画面发给 gpt-5.4-mini。每次请求都可能收费。读入对话的内容另由 Codex 处理。
+- 每次分析将 timeline.txt、evidence.json 和截图存入 `DATA_ROOT/bilibili-research/evidence`，不再需要时可自行清理。历史保存在 library.sqlite。若新目录不存在，工具会继续使用原来的 bigfattyfish 目录。数据和 Ego 配置分别判断，避免新旧目录同时存在。
+
+## 可选首页功能与开发
+
+Windows 用户可安装 Ego，在 `CONFIG_ROOT/projects/bilibili-research/ego.json` 中按 `{"uid":"123456"}` 绑定自己的公开 UID。可以让技能核对账号，或从首页可见的最多十张卡片中选片。标题会进入对话。账号不符或遇到验证时停止。工具不导出观看历史，也不参与互动。请查阅[B 站用户协议](https://www.bilibili.com/blackboard/protocal/licence.html)。
+
+本地排序和反馈见 [JSON 命令说明](../skills/bilibili-research/SKILL.md)。开发验证依次运行 `npm ci --ignore-scripts`、`npm run check`、`npm test`、`npm run demo`。测试使用合成媒体和模拟网络响应。

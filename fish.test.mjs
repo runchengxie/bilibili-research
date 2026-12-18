@@ -11,7 +11,7 @@ function session(t) {
   const root=mkdtempSync(join(tmpdir(),'fish-test-'))
   t.after(()=>rmSync(root,{recursive:true}))
   return (op,data={},error=false,dir=root)=>{
-    const r=spawnSync(process.execPath,['skills/bigfattyfish/scripts/fish.mjs',op,dir],
+    const r=spawnSync(process.execPath,['skills/bilibili-research/scripts/fish.ts',op,dir],
       {input:JSON.stringify(data),encoding:'utf8',timeout:5000})
     assert.equal(r.status,error?1:0,r.stderr)
     return JSON.parse(error?r.stderr:r.stdout)
