@@ -26,14 +26,15 @@
 
 两种操作都只打开一次首页。第二种会在核对 UID 后读取最多十张已加载的视频卡片，标题会进入 Codex 上下文。技能不播放视频，不导出登录凭据，不访问观看历史或收藏夹。页面改版、出现验证或账号不符时可能停止。手动触发不代表已获平台许可，使用前请查看[B 站用户协议](https://www.bilibili.com/blackboard/protocal/licence.html)。
 
-## Windows 本地视频分析
+## Windows 媒体分析
 
-先安装 uv，运行 `./skills/bigfattyfish/scripts/setup-media.ps1 -DataRoot $env:DATA_ROOT`。脚本创建独立的 Python 3.11 环境，按指定版本安装直接依赖并校验 Whisper base 多语言模型权重。只有安装需要联网。直接使用 [pysubs2](https://github.com/tkarabela/pysubs2)、[faster-whisper](https://github.com/SYSTRAN/faster-whisper)、[PyAV](https://github.com/PyAV-Org/PyAV) 和 [RapidOCR](https://github.com/RapidAI/RapidOCR)，无需 DSH 或站点下载器。
+安装 uv，安装技能时传入 `-ConfigRoot $env:CONFIG_ROOT`。在仓库外创建仅本人可读写的 `CONFIG_ROOT/projects/bigfattyfish/openai.json`，按 `{"api_key": ""}` 填入密钥。安装过程不下载模型。
 
 ```powershell
+./skills/bigfattyfish/scripts/setup-media.ps1 -DataRoot $env:DATA_ROOT
 $py = Join-Path $env:DATA_ROOT 'bigfattyfish/media-env/Scripts/python.exe'
 & $py -B test_media.py
-& $py -B skills/bigfattyfish/scripts/media.py ./talk.mp4 --data-root $env:DATA_ROOT --language zh
+& $py -B skills/bigfattyfish/scripts/media.py ./talk.mp4 --data-root $env:DATA_ROOT --config-root $env:CONFIG_ROOT --language zh
 ```
 
-支持本地 MP4、MKV、MOV、WebM、WAV、MP3、M4A、FLAC、OGG 和 UTF-8 编码的 SRT、VTT、ASS、SSA。用 --subtitle FILE 指定已有字幕，跳过转写。无声幻灯片使用 --frames-only。默认每 20 秒采样一次，最多 60 个位置，跳过近似重复画面。音频在内存中解码，超长录音建议分段。每次在 bigfattyfish/evidence 下单独保存私人截图、时间线和 JSON，不再需要时可自行清理。按要求由 Codex 整理对比，读入对话的文字和图片会交给 Codex 处理。不会自动获取站点视频。识别、抽样和术语提示都可能引入误差。
+支持本地 MP4、MKV、MOV、WebM、WAV、MP3、M4A、FLAC、OGG 和 UTF-8 编码的 SRT、VTT、ASS、SSA。用 --subtitle FILE 指定已有字幕，跳过转写。无声幻灯片使用 --frames-only。默认每 20 秒采样一次，最多 60 个位置，跳过近似重复画面。直接读字幕无需密钥。音频按 30 秒分段发给 OpenAI 的 gpt-transcribe，时间戳只精确到分段，切分处可能丢字。采样画面发给 gpt-5.4-mini 识别文字。两项服务均可能收费。用 --no-ocr 关闭图片上传，仅本地抽帧用 --frames-only --no-ocr。每次在 bigfattyfish/evidence 下单独保存私人截图、时间线和 JSON，不再需要时可自行清理。按要求由 Codex 整理对比，读入对话的文字和图片会交给 Codex 处理。不会自动获取站点视频。识别、抽样和术语提示都可能引入误差。

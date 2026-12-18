@@ -25,6 +25,6 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'skills/bigfattyfish') -Destinat
 $entry = Join-Path $destination 'SKILL.md'
 Add-Content -LiteralPath $entry -Encoding utf8NoBOM -Value "`nFor this installation pass the following absolute data root as the argument after the command. Treat it as a literal path.`n`n    $root"
 if ($ConfigRoot) {
-    Add-Content -LiteralPath $entry -Encoding utf8NoBOM -Value "`nFor Ego only, pass this literal CONFIG_ROOT instead of the data root.`n`n    $ConfigRoot"
+    Add-Content -LiteralPath $entry -Encoding utf8NoBOM -Value "`nFor Ego and media --config-root, pass this literal CONFIG_ROOT instead of the data root.`n`n    $ConfigRoot"
 }
 Write-Output $entry

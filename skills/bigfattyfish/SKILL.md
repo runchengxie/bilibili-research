@@ -1,6 +1,6 @@
 ---
 name: bigfattyfish
-description: Manually shortlist and compare Bilibili videos as 小肥鱼, analyze local subtitles, audio or video with offline ASR and frame OCR, and remember explicit viewing feedback. Invoke only on a direct user request for this assistant. Optional manual Ego session check or home shortlist. No scheduling or social actions.
+description: Manually shortlist and compare Bilibili videos as 小肥鱼, analyze local subtitles, audio or video with OpenAI transcription and frame OCR, and remember explicit viewing feedback. Invoke only on a direct user request for this assistant. Optional manual Ego session check or home shortlist. No scheduling or social actions.
 ---
 
 # Bigfattyfish
@@ -16,7 +16,7 @@ Handle one explicit request and stop. Respond in the user's language. Sound like
 
 ## Local evidence and comparison
 
-For user-designated local files use the installed data root. Run its bigfattyfish/media-env/Scripts/python.exe with -B and this skill's scripts/media.py, one local file per invocation, followed by --data-root and the absolute data root. No network acquisition or remote transcription. If the runtime is missing, explain setup via scripts/setup-media.ps1 -DataRoot first. Public links alone cannot supply this input.
+For user-designated local files use the installed data root. Run its bigfattyfish/media-env/Scripts/python.exe with -B and this skill's scripts/media.py, one local file per invocation, followed by --data-root and the absolute data root. Pass --config-root with the installed absolute CONFIG_ROOT. Never read or print the key yourself. Only process files the user selects for cloud analysis. Audio and sampled frames go to OpenAI and may incur charges. For local-only use, process subtitles directly or use --frames-only --no-ocr. Never download media or models. ASR timestamps are approximate 30-second chunk boundaries. If the runtime is missing, explain setup via scripts/setup-media.ps1 -DataRoot first. Public links alone cannot supply this input.
 
 - Prefer an available UTF-8 SRT, VTT, SSA or ASS transcript. Pass it directly or pair media with --subtitle FILE instead of ASR. For speech use --language zh or en when known. Use --glossary only for a few known topic terms. Prompts may bias recognition. Do not supply desired conclusions.
 - The local tool writes a unique evidence folder with timeline.txt, evidence.json and sampled PNGs. Default interval is 20 seconds, maximum 60 samples. Adjust --interval and --limit (1–120) to cover the requested span. Use --frames-only for silent slides, --no-frames for speech only or --no-ocr for manual frame inspection. Inspect images before reporting numbers or before/after edits. Sampling can miss brief changes. Disclose truncation and OCR or ASR uncertainty.

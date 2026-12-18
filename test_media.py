@@ -1,4 +1,6 @@
 import json
+import io
+from unittest.mock import patch
 import sys
 import tempfile
 import unittest
@@ -64,13 +66,36 @@ class Evidence(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.run_job(self.captions)
 
-    def test_no_model_download(self):
+    @patch("urllib.request.build_opener")
+    def test_openai(self, opener):
         audio = self.root/"empty.wav"
         with wave.open(str(audio),"w") as out:
             out.setparams((1,2,16000,0,"NONE","NONE"))
-            out.writeframes(bytes(32000))
-        with self.assertRaisesRegex(ValueError,"missing_local_model"):
-            self.run_job(audio)
+            out.writeframes(bytes(31 * 32000))
+        path = self.root/"projects/bigfattyfish/openai.json"
+        path.parent.mkdir(parents=True)
+        path.write_text('{"api_key":""}')
+        with self.assertRaisesRegex(ValueError,"missing_openai_api_key"):
+            self.run_job(audio, "--config-root", self.root)
+        opener.assert_not_called()
+        path.write_text('{"api_key":"test"}')
+        client = opener.return_value
+        client.open.side_effect = [io.BytesIO(b'{"text":"hello"}') for _ in range(2)]
+        _, data = self.run_job(audio, "--config-root", self.root, "--language", "zh")
+        self.assertEqual(data["segments"][1], media.segment(30000,31000,"hello"))
+        request = client.open.call_args.args[0]
+        self.assertEqual(request.full_url, "https://api.openai.com/v1/audio/transcriptions")
+        self.assertIn(b"languages[]", request.data)
+        self.assertIn(b"gpt-transcribe", request.data)
+        self.assertNotIn(audio.name.encode(), request.data)
+        self.assertEqual(request.get_header("Authorization"), "Bearer test")
+        image = self.root/"frame.png"
+        Image.new("RGB",(10,10)).save(image)
+        reply = {"status":"completed","output":[{"type":"message","content":[
+            {"type":"output_text","text":"abc"}]}]}
+        client.open.side_effect = [io.BytesIO(json.dumps(reply).encode())]
+        self.assertEqual(media.read_frame(image, self.root), [{"text":"abc"}])
+        self.assertFalse(json.loads(client.open.call_args.args[0].data)["store"])
 
 if __name__ == "__main__":
     unittest.main()
