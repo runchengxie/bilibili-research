@@ -37,7 +37,7 @@ export const catalog = {
       'Median export time fell 25% on one machine. The experiment tells us nothing about battery life.',
     modes: ['BV link', 'Subtitles', 'Video', 'Cloud audio'],
     hints: [
-      'This previews a public page. Remove --metadata-only and add --data-root "$HOME/data" to look for public captions. If none are available, exposed audio may be sent to OpenAI for paid transcription. A listed language does not guarantee access to the transcript.',
+      'For captions, replace --metadata-only with --captions-only --data-root "$HOME/data". The tool reuses captions by BV, part and language before checking the public page. Use --offline for cache only, or --refresh to check for updates. Omitting these flags on a normal review may trigger paid audio transcription.',
       'Read UTF-8 SRT, VTT or Bilibili JSON/BCC files locally. ASS and SSA also work with FFmpeg.',
       'Install FFmpeg on PATH and supply your own video and captions. The tool samples frames locally. Use --no-frames to skip them.',
       'Use a recording you have permission to share. This sends audio to OpenAI and skips frames. Configure a key first. API charges may apply.',
@@ -93,7 +93,7 @@ export const catalog = {
       '这台电脑上的导出耗时中位数缩短了 25%。实验没测耗电量，无法判断续航是否改善。',
     modes: ['BV 链接', '字幕文件', '本地视频', '云端转写'],
     hints: [
-      '这条命令预览公开页面。删去 --metadata-only，改用 --data-root "$HOME/data" 可以尝试读取公开字幕。没有字幕时，公开音频可能会发给 OpenAI 进行付费转写。页面列出字幕语言时，正文仍可能不可用。',
+      '把 --metadata-only 换成 --captions-only --data-root "$HOME/data" 可按 BV 号、分集和语言复用字幕，未命中才查公开页面。用 --offline 只读本地缓存，用 --refresh 重新查询公开字幕。普通分析如果省略这些选项，可能会触发付费语音转写。',
       '本地直接读取 UTF-8 编码的 SRT、VTT 或 B 站 JSON、BCC 字幕。ASS 和 SSA 另需 FFmpeg。',
       '请将 FFmpeg 加入 PATH，并换成自己的视频和字幕。工具会在本地抽帧，加 --no-frames 可跳过。',
       '请使用有权分享的录音。这条命令将音频发给 OpenAI，跳过画面。需要先配置密钥，调用可能收费。',
