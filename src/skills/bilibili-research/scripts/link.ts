@@ -56,8 +56,9 @@ export async function inspect(input:string, language = 'zh') {
   const page = video.pages?.find(p => p.page === ref.part)
   const tracks = video.subtitle?.list ?? []
   const open = tracks.filter(t => t.subtitle_url)
+  const family = (tag:string) => tag.toLowerCase().replace(/^ai-/, '').split('-')[0]
   const chosen = open.find(t => t.lan === language) ??
-    open.find(t => t.lan.split('-')[0] === language.split('-')[0]) ?? open[0]
+    open.find(t => family(t.lan) === family(language))
   const play = embedded(html, '__playinfo__').data
   const streams:Audio[] = play?.is_preview ? [] : play?.dash?.audio ?? []
   const stream = streams.sort((a,b) => a.bandwidth - b.bandwidth)[0]
@@ -68,6 +69,7 @@ export async function inspect(input:string, language = 'zh') {
     public_subtitle:chosen?.lan ?? null, public_audio:Boolean(audio)}
   return {
     metadata,
+    otherLanguageOnly:!chosen && open.length > 0,
     async captions() {
       if (!chosen?.subtitle_url) return
       return (await download(resource(chosen.subtitle_url), 8_000_000, ref.url)).toString()

@@ -23,10 +23,22 @@ node src/skills/bilibili-research/scripts/media.ts talk.mp4 --offline --subtitle
 node src/skills/bilibili-research/scripts/media.ts talk.mp4 --language zh --no-frames --data-root "$HOME/data" --config-root "$HOME/.config/bili"
 ```
 
-- 可以传标准 HTTPS 视频链接或 BV 号，用 `?p=2` 指定分集。只看简介可加 `--metadata-only`，其他情况请指定数据根目录。链接可以搭配 `--subtitle FILE` 或 `--media FILE`，请核对附件和视频是否一致。工具先读指定字幕，再找页面直接提供的字幕。没有字幕时会尝试使用页面直接提供的音频流（上限 100 MB）。工具不调用私有播放器接口，也不跟随重定向。页面无法访问时可以单独传本地文件。
+- 可以传标准 HTTPS 视频链接或 BV 号，用 `?p=2` 指定分集。`--metadata-only` 只查公开页面，其他情况请指定数据根目录。普通查询先读本地字幕缓存，未命中才查公开字幕。加 `--captions-only` 时，找不到字幕就返回 `no_accessible_transcript`，可手动提供有权使用的字幕。省略该选项时仍可能使用页面公开的音频流（上限 100 MB）进行付费转写。工具不调用私有播放器接口，也不跟随重定向。
 - 本地支持 MP4、MOV、MKV、WebM、MP3、M4A、WAV、OGG 和 FLAC。无声视频用 `--frames-only`，只处理语音用 `--no-frames`，不上传截图用 `--no-ocr`。默认 `--interval 20 --limit 60`，即每隔 20 秒采样，最多取 60 个位置，可上调到 120 个。工具会跳过相似画面，可能漏掉短暂变化。引用数字前请核对 PNG 原图。
-- 云端功能可读取 `OPENAI_API_KEY`，也可以把密钥按 `{"api_key": ""}` 填入仅本人可访问的 `CONFIG_ROOT/shared/openai.json`。环境变量优先。仅处理有权分享的材料。默认开启云端分析。加 `--offline` 后只接受本地文件，视频需配字幕或加 `--frames-only`。默认模式下如果没有字幕，工具会将音频按约 30 秒一段发给 gpt-transcribe。时间戳只标记分段，切分处可能丢字。可用 `--glossary` 提供术语。除非明确关闭，即使已有字幕，工具也会把采样画面发给 gpt-5.4-mini。每次请求都可能收费。读入对话的内容另由 Codex 处理。
+- 云端功能可读取 `OPENAI_API_KEY`，也可以把密钥按 `{"api_key": ""}` 填入仅本人可访问的 `CONFIG_ROOT/shared/openai.json`。环境变量优先。仅处理有权分享的材料。默认开启云端分析。加 `--offline` 后只读取本地文件或字幕缓存，视频需配字幕或加 `--frames-only`。默认模式下如果没有字幕，工具会将音频按约 30 秒一段发给 gpt-transcribe。时间戳只标记分段，切分处可能丢字。可用 `--glossary` 提供术语。除非明确关闭，即使已有字幕，工具也会把采样画面发给 gpt-5.4-mini。每次请求都可能收费。读入对话的内容另由 Codex 处理。
 - 每次分析将 timeline.txt、evidence.json 和截图存入 `DATA_ROOT/bilibili-research/evidence`，不再需要时可自行清理。历史保存在 library.sqlite。若新目录不存在，工具会继续使用原来的 bigfattyfish 目录。数据和 Ego 配置分别判断，避免新旧目录同时存在。
+
+### 按视频复用字幕
+
+先核对字幕对应的 BV 号、分集和语言。下面用同一分集演示离线导入、离线读取和普通查询。请换成自己的视频和文件。
+
+```sh
+node src/skills/bilibili-research/scripts/media.ts "BV1234567890?p=2" --offline --subtitle talk.srt --data-root "$HOME/data"
+node src/skills/bilibili-research/scripts/media.ts "BV1234567890?p=2" --offline --data-root "$HOME/data"
+node src/skills/bilibili-research/scripts/media.ts "BV1234567890?p=2" --captions-only --data-root "$HOME/data"
+```
+
+工具按 BV 号、分集和请求语言（`--language` 默认 `zh`）将字幕保存在 `DATA_ROOT/bilibili-research/subtitles`。返回的 `subtitle_cache` 标明是否命中、来源和保存时间。缓存不自动过期。离线未命中会报 `subtitle_cache_miss`，损坏时会报 `invalid_subtitle_cache`。重新导入，或用 `--refresh` 在线重查公开字幕，只有成功解析才替换旧字幕。链接配 `--subtitle` 会更新缓存，加 `--offline` 可免查网页。单独的文件、配 `--media` 的查询、语音转写与截图不参与缓存。 如页面只提供其他语言的字幕，工具会返回页面信息。根据 `listed_languages` 选择相应的 `--language` 再查。
 
 ## 可选首页功能与开发
 

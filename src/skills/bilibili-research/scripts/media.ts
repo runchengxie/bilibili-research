@@ -3,7 +3,8 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpath
 import { basename, extname, join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { storage } from './paths.ts'
-import { inspect } from './link.ts'
+import { canonical, inspect } from './link.ts'
+import { subtitleCache } from './cache.ts'
 import { client } from './openai.ts'
 
 const subs = ['.srt','.vtt','.ass','.ssa','.json','.bcc']
@@ -75,7 +76,8 @@ function flags(args:string[]) {
     subtitle:{type:'string'}, media:{type:'string'}, language:{type:'string'}, glossary:{type:'string'},
     interval:{type:'string',default:'20'},limit:{type:'string',default:'60'},
     'frames-only':{type:'boolean'},'no-frames':{type:'boolean'},'no-ocr':{type:'boolean'},
-    cloud:{type:'boolean'}, offline:{type:'boolean'}, 'metadata-only':{type:'boolean'}
+    cloud:{type:'boolean'}, offline:{type:'boolean'}, 'metadata-only':{type:'boolean'},
+    refresh:{type:'boolean'}, 'captions-only':{type:'boolean'}
   }})
   const interval = Number(v.interval), limit = Number(v.limit)
   if (positionals.length !== 1 || (v['frames-only'] && v['no-frames'])) throw Error('invalid_request')
@@ -143,21 +145,31 @@ async function sample(file:string,folder:string,opts:Options) {
 
 export async function prepare(args:string[]) {
   const opts = flags(args)
-  const remote = /^(BV\w{10}$|https?:)/i.test(opts.input)
-  if (remote && opts.offline) throw Error('offline_requires_local_file')
-  const page = remote ? await inspect(opts.input,opts.language) : undefined
+  const remote = /^(BV[a-z0-9]{10}\/?(?:[?#].*)?$|https?:)/i.test(opts.input)
+  const ref = remote ? canonical(opts.input) : undefined
+  const cacheable = ref && !opts['metadata-only'] && !opts.media && !opts['frames-only']
+  if ((opts.refresh || opts['captions-only']) && !cacheable) throw Error('invalid_cache_request')
+  if (opts.refresh && (opts.offline || opts.subtitle)) throw Error('invalid_refresh')
+  if (remote && opts.offline && !cacheable) throw Error('offline_requires_local_file')
+  const cache = ref && cacheable ? subtitleCache(storage(opts['data-root'] ?? ''),ref,opts.language) : undefined
+  const hit = opts.refresh || opts.subtitle ? undefined : cache?.read()
+  if (ref && opts.offline && !hit && !opts.subtitle) throw Error('subtitle_cache_miss')
+  const page = ref && !hit && !opts.offline ? await inspect(opts.input,opts.language) : undefined
+  const metadata = hit?.metadata ?? page?.metadata ?? ref
   if (opts['metadata-only']) {
     if (!page) throw Error('expected_link')
     return {source:'metadata',...page.metadata}
   }
   if (opts['frames-only'] && page && !opts.media) throw Error('local_video_required')
   if (!page && opts.media) throw Error('expected_link')
-  const file = page ? opts.media && local(opts.media,media) : local(opts.input,[...media,...subs])
+  const file = ref ? opts.media && local(opts.media,media) : local(opts.input,[...media,...subs])
   const standalone = file && subs.includes(ext(file))
   if (standalone && opts.subtitle) throw Error('expected_media')
   const sidecar = opts.subtitle ? local(opts.subtitle,subs) : standalone ? file : undefined
   const publicText = !sidecar && !opts['frames-only'] ? await page?.captions() : undefined
-  if (!sidecar && !file && !publicText && !(opts.cloud && page?.metadata.public_audio && !opts['frames-only']))
+  const usePublicAudio = opts.cloud && page?.metadata.public_audio && !page.otherLanguageOnly &&
+    !opts['frames-only'] && !opts['captions-only'] && !opts.refresh
+  if (!hit && !sidecar && !file && !publicText && !usePublicAudio)
     return {source:'metadata',...page?.metadata,reason:'no_accessible_transcript'}
   const parent = join(storage(opts['data-root'] ?? ''),'evidence')
   mkdirSync(parent,{recursive:true,mode:0o700})
@@ -166,9 +178,9 @@ export async function prepare(args:string[]) {
   try {
     let source = 'frames'
     let segments:ReturnType<typeof cue>[] = []
-    if (sidecar || publicText) {
+    if (hit || sidecar || publicText) {
       source = 'subtitle'
-      segments = sidecar ? subtitle(sidecar) : captions(publicText!,true)
+      segments = hit?.segments ?? (sidecar ? subtitle(sidecar) : captions(publicText!,true))
     } else if (!opts['frames-only']) {
       source = 'asr'
       const audio = file || join(tmp,'audio.m4a')
@@ -181,7 +193,10 @@ export async function prepare(args:string[]) {
     const {frames,truncated} = file && !opts['no-frames'] && ['.mp4','.mov','.mkv','.webm'].includes(ext(file))
       ? await sample(file,folder,opts) : {frames:[],truncated:false}
     if (!segments.length && !frames.length) throw Error('no_evidence')
-    const data = {input:file ? basename(file) : page?.metadata.bv, metadata:page?.metadata,source,
+    const entry = hit ?? (source === 'subtitle' && metadata ?
+      cache?.save(metadata,sidecar ? 'import' : 'public',segments) : undefined)
+    const subtitle_cache = entry && {hit:!!hit,origin:entry.origin,language:entry.language,saved_at:entry.saved_at}
+    const data = {input:file ? basename(file) : metadata?.bv, metadata,source,subtitle_cache,
       subtitle:sidecar ? basename(sidecar) : undefined,segments,frames,sample_limit_reached:truncated,
       ...(source==='asr' ? {timing:'audio_chunk',asr_model:'gpt-transcribe',language:opts.language,glossary:opts.glossary} : {}),
       ...(frames.length && opts.cloud && !opts['no-ocr'] ? {ocr_model:'gpt-5.4-mini'} : {})}
@@ -189,7 +204,7 @@ export async function prepare(args:string[]) {
       ...frames.map(f=>({at:f.at_ms,text:f.file+' | '+f.ocr.map(x=>x.text).join(' ')}))]
     writeFileSync(join(folder,'timeline.txt'),lines.sort((a,b)=>a.at-b.at).map(l=>'['+stamp(l.at)+'] '+l.text+'\n').join(''),{mode:0o600})
     writeFileSync(join(folder,'evidence.json'),JSON.stringify(data,null,2),{mode:0o600})
-    return {folder,source,segments:segments.length,frames:frames.length,sample_limit_reached:truncated,metadata:page?.metadata}
+    return {folder,source,segments:segments.length,frames:frames.length,sample_limit_reached:truncated,metadata,subtitle_cache}
   } finally {
     if (existsSync(tmp)) rmSync(tmp,{recursive:true})
   }

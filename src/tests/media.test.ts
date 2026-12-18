@@ -198,6 +198,76 @@ test('public page, metadata fallback and direct subtitle', async (t) => {
 test('offline never contacts the public page or allows conflicting flags', async t => {
   const { run } = setup(t)
   t.mock.method(globalThis, 'fetch', () => assert.fail())
-  await assert.rejects(run('BV1234567890', '--offline'), /offline_requires_local_file/)
+  await assert.rejects(run('BV1234567890', '--offline'), /subtitle_cache_miss/)
   await assert.rejects(run('BV1234567890', '--cloud', '--offline'), /conflicting_cloud_flags/)
+})
+
+test('offline import, exact part and language, automatic reuse and replacement', async t => {
+  const {root,run} = setup(t)
+  t.mock.method(globalThis,'fetch',()=>assert.fail('unexpected network'))
+  const bv = 'BVabcd123456'
+  const url = 'https://www.bilibili.com/video/'+bv+'/?p=2&tracking=ignore'
+  const path = join(root,'manual.srt')
+  const save = () => run(url,'--subtitle',path,'--offline')
+  writeFileSync(path,'00:00:01,000 --> 00:00:02,000\nfirst')
+  const result = await save()
+  assert.equal(result.subtitle_cache?.origin,'import')
+  assert.equal(result.subtitle_cache?.hit,false)
+  const reused = await run(bv+'?p=2','--captions-only')
+  assert.equal(reused.subtitle_cache?.hit,true)
+  assert.deepEqual(data(reused).segments,data(result).segments)
+  assert.equal(data(reused).metadata.url,url.split('&')[0])
+  for (const input of [bv,bv+'?p=3',url.replace('abcd','Abcd')])
+    await assert.rejects(run(input,'--offline'),/subtitle_cache_miss/)
+  await assert.rejects(run(url,'--language','en','--offline'),/subtitle_cache_miss/)
+  await assert.rejects(run(url,'--refresh','--offline'),/invalid_refresh/)
+  writeFileSync(path,'invalid')
+  await assert.rejects(save(),/empty_subtitles/)
+  assert.equal(data(await run(url,'--offline')).segments[0].text,'first')
+  writeFileSync(path,'00:00:01,000 --> 00:00:02,000\nsecond')
+  await save()
+  assert.equal(data(await run(url,'--offline')).segments[0].text,'second')
+  const dir = join(root,'bilibili-research','subtitles')
+  assert.equal(readdirSync(dir).length,1)
+  writeFileSync(join(dir,readdirSync(dir)[0]),'{')
+  await assert.rejects(run(url),/invalid_subtitle_cache/)
+  await save()
+  assert.equal((await run(url,'--offline')).segments,1)
+})
+
+test('public captions are reused, refresh is explicit, audio is never requested in captions-only mode', async t => {
+  const {root,run} = setup(t)
+  const bv = 'BVabcd123456'
+  let text = 'first'
+  let calls = 0
+  t.mock.method(globalThis,'fetch',async (url:string)=>{
+    calls++
+    if (url === 'https://i0.hdslb.com/caption?signature=secret')
+      return Response.json({body:[{from:0,to:1,content:text}]})
+    assert.equal(url,'https://www.bilibili.com/video/'+bv+'/')
+    const subtitle_url = text ? '//i0.hdslb.com/caption?signature=secret' : ''
+    const videoData = {bvid:bv,title:'title',subtitle:{list:[{lan:'zh',subtitle_url}]}}
+    const play = {data:{dash:{audio:[{baseUrl:'https://i0.hdslb.com/audio'}]}}}
+    return new Response('window.__INITIAL_STATE__='+JSON.stringify({videoData})+
+      '</script>window.__playinfo__='+JSON.stringify(play)+'</script>')
+  })
+  assert.equal((await run(bv)).subtitle_cache?.origin,'public')
+  assert.equal((await run(bv,'--offline')).subtitle_cache?.hit,true)
+  assert.equal(data(await run(bv)).segments[0].text,'first')
+  assert.equal(calls,2)
+  const dir = join(root,'bilibili-research','subtitles')
+  assert.ok(!readFileSync(join(dir,readdirSync(dir)[0]),'utf8').includes('secret'))
+  assert.equal((await run(bv,'--metadata-only')).source,'metadata')
+  assert.equal(calls,3)
+  // The page has a zh track and audio. Neither is a match for an English caption request.
+  assert.equal((await run(bv,'--language','en','--captions-only')).source,'metadata')
+  assert.equal((await run(bv,'--language','en')).source,'metadata')
+  await assert.rejects(run(bv,'--language','en','--offline'),/subtitle_cache_miss/)
+  text = 'second'
+  assert.equal(data(await run(bv,'--refresh')).segments[0].text,'second')
+  text = ''
+  assert.partialDeepStrictEqual(await run(bv,'--refresh'),{reason:'no_accessible_transcript'})
+  assert.partialDeepStrictEqual(await run(bv,'--captions-only','--language','en'),{reason:'no_accessible_transcript'})
+  assert.equal(data(await run(bv)).segments[0].text,'second')
+  assert.equal(calls,9)
 })
