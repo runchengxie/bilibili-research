@@ -24,7 +24,7 @@ Set `DATA_ROOT` to a private absolute path outside Git and run `node src/install
 
 > $bilibili-research Compare these two videos. Cite timestamps for the evidence behind each claim and flag anything neither speaker tested.
 
-FFmpeg handles local media. OpenAI transcription and frame OCR require explicit cloud opt-in and can incur charges. The optional signed-in homepage helper requires Ego on Windows.
+FFmpeg handles local media. OpenAI transcription and frame OCR are on by default and may incur charges. Use `--offline` for local captions or frame extraction. The optional signed-in homepage helper requires Ego on Windows.
 
 [Setup, commands and privacy](docs/usage.md) · [Skill instructions](src/skills/bilibili-research/SKILL.md) · [MIT license](LICENSE)
 
