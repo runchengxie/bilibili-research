@@ -54,6 +54,7 @@ export const catalog = {
     dev: 'The CLI and tests use TypeScript. The documentation uses Astro. From the checkout, run the checks and preview the site locally.',
     more: 'Full command reference and Ego setup',
     source: 'Source code',
+    artwork: 'Cover credits',
     top: 'Back to top',
   },
   zh: {
@@ -110,6 +111,7 @@ export const catalog = {
     dev: '命令行工具和测试统一使用 TypeScript，文档站使用 Astro。在仓库根目录运行以下命令，可以执行检查并在本机预览网页。',
     more: '完整命令与 Ego 设置',
     source: '查看源码',
+    artwork: '封面署名',
     top: '回到顶部',
   },
 } as const

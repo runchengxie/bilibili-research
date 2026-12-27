@@ -174,14 +174,14 @@ h1 {
 }
 .scene {
   width: 44%;
-  max-height: 100%;
+  height: auto;
+  max-height: 94%;
+  object-fit: contain;
   object-position: center bottom;
   position: absolute;
-  right: 0;
   bottom: 0;
   z-index: -1;
-  color: var(--teal);
-  mask-image: linear-gradient(90deg, transparent, #000 13%);
+  right: 1.5%;
 }
 .layout {
   display: grid;
@@ -298,6 +298,7 @@ time,
   border: 1px solid var(--border);
 }
 footer {
+  flex-wrap: wrap;
   padding: 24px 0 35px;
   border-top: 1px solid var(--border);
   gap: 22px;
@@ -363,13 +364,7 @@ footer a:last-child {
     width: 100%;
     max-width: 330px;
     margin: 8px auto 0;
-    mask-image: linear-gradient(
-      90deg,
-      transparent,
-      #000 14%,
-      #000 86%,
-      transparent
-    );
+    right: auto;
   }
   .layout {
     display: block;
