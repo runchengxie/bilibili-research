@@ -513,3 +513,21 @@ footer a:last-child {
   27% { opacity: 1; }
   100% { opacity: 0; transform: scale(1.1); }
 }
+.scene .smile,.scene .scribble,.scene .surprise {display:none}
+.scene .night {opacity:0}
+:root[data-theme="dark"] .night {opacity:1}
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme="light"]) .night {opacity:1}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .scene[data-running] .reader {animation:breathe 6s ease-in-out infinite;transform-origin:770px 1020px}
+  .scene[data-running] .fluke {transform-origin:1292px 508px;animation:swish 7s ease-in-out infinite}
+  .scene[data-attentive] .smile,.scene[data-writing] .smile,.scene[data-writing] .gaze {display:inline}
+  .scene[data-writing] .pupil {transform:translate(3px,6px)}
+  .scene[data-writing] .scribble {display:inline;stroke-dasharray:1;animation:ink 650ms ease-out both}
+  .scene[data-surprise] .surprise {display:inline;animation:heart 1250ms ease-out both;transform-origin:220px 240px}
+}
+@keyframes ink {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes breathe {50%{transform:translateY(4px) rotate(-.45deg)}}
+@keyframes swish {35%{transform:rotate(-3deg)}70%{transform:rotate(1.3deg)}}
+@keyframes heart {0%{opacity:0;transform:translateY(64px) scale(.3)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translateY(-90px) scale(.85)}}

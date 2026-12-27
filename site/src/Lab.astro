@@ -1,0 +1,85 @@
+---
+import {labCopy} from './lab-copy'
+import {example} from '../../src/ledger'
+import {repo} from './catalog'
+import './lab.css'
+const {zh} = Astro.props
+const t=labCopy[zh?'zh':'en']
+const dates=[...example.forecasts,...example.outcomes].map(p=>p.date)
+---
+<div id="desk" class="lab">
+  <div class="rubric"><small>01　{t.lab}</small><a href="#forecast">02　{t.finance} ↓</a></div>
+  <div id="example-notes">
+    <h2>{t.headline}</h2>
+    <p class="standfirst">{t.summary}</p>
+    <noscript><style is:inline>.lab :is(.claims,#imports,.tools,.pair,#selection,.delta,#trace,.slider,figure){display:none}</style><p>{zh?'开启 JavaScript 即可试用，离线步骤见下方文档。':'Enable JavaScript to try the desk or use the offline instructions below.'}</p></noscript>
+    <div class="claims" role="group" aria-label={t.evidence}>
+      {t.labels.map((label,i)=><button data-claim={i} aria-pressed={i===0?'true':'false'}>{label}</button>)}
+      <span id="judgment">{t.status[0]}</span>
+    </div>
+    <small>{t.demo}</small>
+  </div>
+  <details id="imports">
+    <summary>{t.local}</summary>
+    <p>{t.privacy}</p>
+    {['A','B'].map((s,i)=><fieldset><legend>{s}</legend>
+      <label>{t.sub}<input type="file" data-sub={i} accept=".srt,.vtt,.bcc,.json"/></label>
+      <label>{t.media}<input type="file" data-media={i} accept="audio/*,video/*"/></label>
+    </fieldset>)}
+    <button id="reset">{t.clear}</button>
+  </details>
+  <div class="tools">
+    <input id="query" type="search" autocomplete="off" aria-label={t.search} placeholder={t.placeholder}/>
+    <button id="show-all">{t.filter}</button>
+    <button id="save">{t.save} ↓</button>
+  </div>
+  <div class="pair">
+    {t.sources.map((name,i)=><article data-clip={i}>
+      <h3>{name}</h3>
+      <video hidden controls preload="metadata" playsinline aria-label={name}></video>
+      <p role="alert" hidden></p>
+      <div class="cues"></div><button hidden class="more">{zh?"显示更多":"Show more"}</button>
+    </article>)}
+  </div>
+  <p id="selection" role="status">{t.hint}</p>
+  <div class="delta"><b>{t.shared} <output id="shared"></output></b><b>{t.added} <output id="added"></output></b><span>{t.method}</span></div>
+  <div id="annotation" hidden>
+    <p>{t.annotate}</p>
+    <div class="tools">
+      <label>{t.graph[2]}<input id="topic" maxlength="90" autocomplete="off" /></label>
+      <label>{t.graph[3]}<input id="citation" maxlength="90" autocomplete="off" /></label>
+    </div>
+  </div>
+  <div id="trace">
+    <h3>{t.mapTitle}</h3>
+    <div class="network">
+      {t.graph.map(x=><small>{x}</small>)}
+      <svg viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M50 25H150C200 25 200 50 250 50H350M50 75H150C200 75 200 50 250 50"/>
+      </svg>
+      {t.authors.map((a,i)=><span data-author={i} style={`grid-area: ${i+2} / 1`}>{a}</span>)}
+      {[0,1].map(i=><button data-jump={i} style={`grid-area: ${i+2} / 2`}></button>)}
+      <strong id="claim-name"></strong><strong id="basis"></strong>
+    </div>
+    <p id="reason"></p>
+  </div>
+  <div id="forecast">
+    <div class="rubric"><small>02　{t.finance}</small><span>{t.tag}</span></div>
+    <h2>{t.caseTitle}</h2>
+    <p class="standfirst">{t.caseIntro}</p>
+    <label class="slider">{t.cutoff} <output id="day" for="asof">{dates.at(-1)}</output>
+      <input id="asof" type="range" min="0" max={dates.length-1} step="1" value={dates.length-1}/>
+    </label>
+    <figure>
+      <figcaption>{t.scope}</figcaption>
+      <div id="bars" aria-live="polite"></div>
+    </figure>
+    <p>{t.limit} {t.caveat}</p>
+    <div class="tools">
+      <button id="export">{t.export} ↓</button>
+      <a href={repo+'/blob/main/docs/forecast'+(zh?'.zh-CN':'')+'.md'}>{t.ledger} ↗</a>
+      <a href="#start">{t.next} ↓</a>
+    </div>
+  </div>
+</div>
+<script>import './lab.ts'</script>

@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-The site uses the supplied whale girl illustration. SVG overlays add eyelids and sparkles and move the painted irises inside the eyes. The credits and artwork license below cover the illustration and its web adaptation.
+The site uses the supplied whale girl illustration. SVG layers animate the eyes, smile, tail and handwritten notes. The dark theme adds stars and light on the book. The credits and artwork license below cover the illustration and its web adaptation.
 
 The cover shows the community whale girl taking notes on a video. It was generated from a text description for this guide, with an earbud, pencil, transcript and play-button hair clip. No third-party illustration was copied into the project.
 

@@ -10,6 +10,8 @@ let running = false
 let blinkTimer = 0
 let noteTimer = 0
 let touchTimer = 0
+let streak = 0
+let previousTap = -Infinity
 try { enabled = localStorage.getItem(storageKey) !== 'yes' } catch {}
 
 function nextBlink() {
@@ -70,6 +72,8 @@ function sync() {
     clearTimeout(touchTimer)
     scene.removeAttribute('data-blinking')
     scene.removeAttribute('data-writing')
+    streak = 0
+    scene.removeAttribute('data-surprise')
     rest()
   }
 }
@@ -83,7 +87,17 @@ note.addEventListener('click', () => {
   if (!running) return
   scene.toggleAttribute('data-attentive', true)
   clearTimeout(touchTimer)
-  touchTimer = window.setTimeout(rest, 950)
+  const now = performance.now()
+  streak = now - previousTap < 750 ? streak + 1 : 1
+  previousTap = now
+  if (streak === 3) {
+    scene.toggleAttribute('data-surprise', true)
+    streak = 0
+  }
+  touchTimer = window.setTimeout(() => {
+    scene.removeAttribute('data-surprise')
+    rest()
+  }, 1250)
   wink()
 })
 document.addEventListener('whale:note', wink)

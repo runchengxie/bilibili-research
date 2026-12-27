@@ -1,4 +1,6 @@
 ---
+import Lab from '../Lab.astro'
+import {labCopy} from '../lab-copy'
 import Whale from '../Whale.astro'
 import Code from '../Code.astro'
 import { catalog, ids, install, commands, repo } from '../catalog'
@@ -6,6 +8,7 @@ import '../style.css'
 import sample from '../../../examples/experiment.srt?raw'
 export function getStaticPaths() { return [{params:{lang:undefined}},{params:{lang:'zh'}}] }
 const zh = Astro.params.lang === 'zh'
+const ui = labCopy[zh?"zh":"en"]
 const t = catalog[zh?'zh':'en']
 const base = import.meta.env.BASE_URL
 const lines = sample.trim().split(/\r?\n\r?\n/).map(block=>block.split(/\r?\n/))
@@ -16,7 +19,7 @@ const lines = sample.trim().split(/\r?\n\r?\n/).map(block=>block.split(/\r?\n/))
   <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>{t.guide} · Bilibili Research</title>
   <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}/>
-  <meta name="description" content={t.intro}/>
+  <meta name="description" content={ui.intro}/>
   <link rel="icon" href={base+'mark.svg'}/>
   <script is:inline>
     try { document.documentElement.dataset.theme=localStorage.getItem('bili-research-theme')||'system' } catch {}
@@ -36,11 +39,12 @@ const lines = sample.trim().split(/\r?\n\r?\n/).map(block=>block.split(/\r?\n/))
   </div></header>
   <main class="wrap">
     <div class="hero">
-      <div class="intro"><small>{t.eyebrow} <b> / </b> {t.guide}</small>
-      <h1>{t.title}</h1><p>{t.intro}</p>
-      <div class="actions"><a class="primary" href="#start">{t.start} ↓</a><a href="#demo">{t.demo} →</a></div></div>
+      <div class="intro"><small>{t.eyebrow} <b> / </b> {ui.overview}</small>
+      <h1>{t.title}</h1><p>{ui.intro}</p>
+      <div class="actions"><a class="primary" href="#desk">{ui.tryIt} ↓</a><a href="#forecast">{ui.finance}</a><a href="#start">{ui.guide} →</a></div></div>
       <Whale motion={t.motion} note={t.note}/>
     </div>
+    <Lab zh={zh}/>
     <div class="layout">
       <aside aria-label={t.toc}><small>{t.toc}</small>{ids.map((id,i)=><a href={'#'+id}><span>0{i+1}</span>{t.sections[i]}</a>)}</aside>
       <article>

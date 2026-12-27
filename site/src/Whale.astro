@@ -25,8 +25,32 @@ const cover = await getImage({ src: portrait, width: 1080, format: 'webp', quali
         <clipPath id="left-iris"><ellipse cx="602" cy="511" rx="34" ry="39" transform="rotate(-16 602 511)"/></clipPath>
         <clipPath id="right-iris"><ellipse cx="783" cy="477" rx="35" ry="40" transform="rotate(-8 783 477)"/></clipPath>
         <path id="gleam" d="M0-38Q4-4 29 0Q4 4 0 38Q-4 4-29 0Q-4-4 0-38" fill="#ffce61" stroke="#fff9e0" stroke-width="5"/>
+        <clipPath id="fluke"><path d="M1060 128H1536V510H1233L1215 424L1060 375Z"/></clipPath>
+        <clipPath id="body-cut"><path clip-rule="evenodd" d="M0 0H1536V1024H0Z M1060 128H1536V507H1233L1215 424L1060 375Z"/></clipPath>
+        <radialGradient id="lamplight"><stop stop-color="#ffeaa5" stop-opacity=".38"/><stop offset="1" stop-color="#ffeaa5" stop-opacity="0"/></radialGradient>
+        <linearGradient id="cheek" x2="0" y2="1"><stop stop-color="#ffdfd5"/><stop offset="1" stop-color="#ffe8de"/></linearGradient>
       </defs>
-      <use href="#portrait"/>
+      <g class="night">
+        <use href="#gleam" transform="translate(245 245) scale(.6)"/>
+        <use href="#gleam" transform="translate(316 187) scale(.28)"/>
+        <use href="#gleam" transform="translate(1322 115) scale(.4)"/>
+      </g>
+      <g class="reader">
+      <use href="#portrait" clip-path="url(#body-cut)"/>
+      <g class="fluke"><use href="#portrait" clip-path="url(#fluke)"/></g>
+      <g class="night"><ellipse cx="820" cy="978" rx="500" ry="380" fill="url(#lamplight)"/></g>
+      <g class="smile">
+        <ellipse cx="711" cy="598" rx="47" ry="41" fill="url(#cheek)"/>
+        <path d="M681 596Q716 623 742 583" stroke="#863e44" stroke-width="5" stroke-linecap="round" fill="none"/>
+      </g>
+      <g class="scribble" fill="none" stroke="#635555" stroke-width="5" stroke-linecap="round">
+        <path pathLength="1" d="M666 952Q711 931 695 950T750 942T793 944L836 939 M659 984Q682 961 703 980T773 973"/>
+      </g>
+      <g class="surprise">
+        <path d="M224 244Q131 162 172 132Q202 108 223 151Q260 98 288 138Q314 178 224 244" fill="#f28d77" stroke="#fff2e1" stroke-width="9"/>
+        <use href="#gleam" x="330" y="236"/>
+        <use href="#gleam" x="116" y="222"/>
+      </g>
       <!-- The eye openings stay fixed. Only the irises and their painted highlights travel. -->
       <g class="gaze">
         {['left', 'right'].map(side => (
@@ -54,6 +78,7 @@ const cover = await getImage({ src: portrait, width: 1080, format: 'webp', quali
         <use href="#gleam" x="437" y="449"/>
         <use href="#gleam" transform="translate(362 402) scale(.57)"/>
         <use href="#gleam" transform="translate(1009 207) scale(.8)"/>
+      </g>
       </g>
     </svg>
   </button>
