@@ -42,7 +42,7 @@ const lines = sample.trim().split(/\r?\n\r?\n/).map(block=>block.split(/\r?\n/))
       <Whale/>
     </div>
     <div class="layout">
-      <aside><small>{t.toc}</small>{ids.map((id,i)=><a href={'#'+id}><span>0{i+1}</span>{t.sections[i]}</a>)}</aside>
+      <aside aria-label={t.toc}><small>{t.toc}</small>{ids.map((id,i)=><a href={'#'+id}><span>0{i+1}</span>{t.sections[i]}</a>)}</aside>
       <article>
         <section id="start"><h2>{t.sections[0]}</h2><p>{t.setup}</p><Code text={install} t={t}/>
         <p>{t.restart}</p><Code text={t.prompt} label="Codex" t={t}/><p>{t.upgrade}</p></section>

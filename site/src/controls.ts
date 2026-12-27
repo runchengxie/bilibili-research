@@ -16,7 +16,12 @@ function highlight() {
           document.querySelector(a.hash)!.getBoundingClientRect().top < 135,
       )
       .at(-1) ?? nav[0]
-  for (const a of nav) a.classList.toggle('active', a === active)
+  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+  const current = atEnd ? nav.at(-1) : active
+  for (const a of nav) {
+    if (a === current) a.setAttribute('aria-current', 'location')
+    else a.removeAttribute('aria-current')
+  }
   locale.hash = location.hash
 }
 highlight()
