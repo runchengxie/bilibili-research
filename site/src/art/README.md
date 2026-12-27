@@ -1,6 +1,10 @@
-# Cover illustration
+# Original cover
 
 [简体中文](README.zh-CN.md)
+
+The current cover is an original SVG whale inspired by the project icon. Its artwork and interaction code use the repository MIT license. The illustration below is retained only as a previous edition and is not loaded by the site.
+
+## Previous cover illustration
 
 The cover shows the community whale girl taking notes on a video. It was generated from a text description for this guide, with an earbud, pencil, transcript and play-button hair clip. No third-party illustration was copied into the project.
 

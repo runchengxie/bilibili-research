@@ -1,7 +1,105 @@
 ---
-import { Image } from 'astro:assets'
-import whale from './art/whale.png'
+const { motion, note } = Astro.props
 ---
-<Image class="scene" src={whale} alt="" width={960} widths={[480, 720, 960]}
-  sizes="(max-width: 740px) min(80vw, 330px), min(40vw, 480px)"
-  format="webp" quality={87} loading="eager" fetchpriority="high" />
+<div class="scene" data-whale>
+  <button type="button" class="note" aria-label={note} disabled>
+  <svg viewBox="0 0 520 350" preserveAspectRatio="xMidYMax meet" aria-hidden="true"
+    fill="none" stroke="#14363e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <defs>
+      <linearGradient id="lagoon" x2=".2" y2="1">
+        <stop stop-color="#55c5bb"/><stop offset=".64" stop-color="#248b91"/><stop offset="1" stop-color="#126271"/>
+      </linearGradient>
+      <pattern id="engraving" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(31)">
+        <path d="M0 0V5" stroke-width="1.7"/>
+      </pattern>
+      <g id="iris">
+        <circle r="16" fill="#112e3a"/>
+        <path d="M-11 5Q0 11 11 5Q1 21-11 5" stroke="none" fill="#428a91"/>
+        <circle r="5" cx="-5" cy="-6" fill="white" stroke="none"/>
+        <circle r="2" cx="7" cy="4" fill="white" stroke="none"/>
+      </g>
+    </defs>
+    <circle cx="256" cy="185" r="155" fill="#f7ce88" stroke="none"/>
+    <g stroke="currentColor" stroke-width="1.5">
+      <path d="M52 132V97H87M422 97H457V132M52 247V282H87M457 247V282H422" opacity=".75"/>
+      {Array.from({length: 88}, (_,i) => {
+        const h = 2 + (1 + Math.cos(i * .76)) * (5 + 9 * Math.cos(i * 2.2) ** 2)
+        return <path d={`M${30+5.3*i} ${205-h}v${2*h}`} opacity=".45"/>
+      })}
+      <circle cx="78" cy="159" r="7"/><circle cx="94" cy="138" r="3"/>
+      <path d="M101 68h16m-8-8v16M371 54h16m-8-8v16"/>
+    </g>
+    <!-- The flukes pivot at the narrow end of the tail. -->
+    <g class="flukes">
+      <path d="M379 247Q431 227 427 170C392 162 378 134 382 102Q420 105 441 143Q453 105 502 99C501 138 480 161 451 170Q454 255 380 279Z" fill="url(#lagoon)"/>
+      <path d="M389 120Q403 150 435 160M451 158Q479 145 492 117" stroke="#9ce4ce" stroke-width="5"/>
+      <path d="M447 184Q446 224 406 250" stroke-width="1.6"/>
+    </g>
+    <g class="listener">
+      <!-- Headband behind the body -->
+      <path d="M100 184C82 3 355-16 356 184" stroke-width="27"/>
+      <path d="M100 184C82 3 355-16 356 184" stroke="#e87848" stroke-width="20"/>
+      <path d="M111 109Q141 39 227 42" stroke="#ffca88" stroke-width="5"/>
+      <rect x="77" y="160" width="50" height="86" rx="23" fill="#da633f"/>
+      <path d="M99 198C86 119 154 64 231 68C322 72 351 112 371 185Q380 228 410 224Q397 303 252 309C163 314 106 275 99 198Z" fill="url(#lagoon)"/>
+      <path d="M103 208Q153 240 243 216C327 194 318 259 394 255Q344 318 214 308Q129 302 103 208Z" fill="#fff5d9"/>
+      <path d="M149 241Q158 278 195 298M175 243Q186 283 222 301M202 241Q213 282 246 299" stroke="#beac87" stroke-width="2"/>
+      <path d="M128 133Q162 84 226 86M240 87l12 2" stroke="#a1e6d6" stroke-width="7"/>
+      <g fill="#a1e6d6" stroke="none">
+        <circle cx="299" cy="124" r="6"/><circle cx="284" cy="115" r="3"/><circle cx="289" cy="132" r="3"/>
+      </g>
+      <!-- Water spout -->
+      <path d="M210 69Q204 43 178 34M224 68Q231 39 254 32" stroke="#189599" stroke-width="7"/>
+      <path d="M216 39C196 13 226 6 223 22Q222 30 216 39ZM166 29Q142 32 148 18Q154 9 166 29ZM267 29Q278 5 286 20Q289 30 267 29Z" fill="#70dbca" stroke-width="2"/>
+      <g class="eyes">
+        { [159,251].map(x => <g transform={`translate(${x} 175)`}>
+          <g class="open-eye">
+            <ellipse rx="27" ry="30" fill="#fffdf5"/>
+            <g class="pupil"><use href="#iris"/></g>
+          </g>
+          <path class="lid" d="M-23 3Q0 -12 23 3" stroke-width="5"/>
+        </g>) }
+      </g>
+      <path d="M141 136q10-9 22-6M248 130q14-3 23 7" stroke-width="4"/>
+      <path d="M189 209Q202 222 218 207" stroke-width="4"/>
+      <path class="smile" d="M189 209Q204 217 218 207Q207 245 189 209Z" fill="#ec866e"/>
+      <path d="M129 202l-4 7m12-6-4 7m12-6-4 7m132-7-4 7m12-8-4 7m12-8-4 7" stroke="#ffb490" stroke-width="4"/>
+      <!-- Headphone and monitor lead -->
+      <g transform="rotate(-10 349 192)">
+        <rect x="310" y="140" width="65" height="110" rx="30" fill="#183a43"/>
+        <rect x="326" y="146" width="63" height="98" rx="31" fill="#ff9256"/>
+        <path d="M337 177Q342 155 361 157" stroke="#ffda9b" stroke-width="5"/>
+        <circle cx="357" cy="195" r="21" fill="#e16a3e"/>
+        <path d="M352 185L366 195L352 205Z" fill="#fff3ce" stroke="none"/>
+      </g>
+      <path d="M360 243C373 288 465 263 463 318Q463 334 448 347" stroke-width="4"/>
+    </g>
+    <!-- Transcript, bookmarks and writing flipper -->
+    <path d="M48 347H478" stroke="currentColor" stroke-width="2"/>
+    <path d="M74 311L239 330L392 311L401 340L240 349L68 339Z" fill="#d45d39"/>
+    <path d="M72 286Q139 265 237 308Q318 268 396 282L390 333Q307 326 239 345Q168 325 78 332Z" fill="#fff9e9"/>
+    <path d="M237 308L239 345M84 318Q163 312 228 336M252 335Q310 315 381 321M85 324Q159 318 205 334" stroke-width="1.5"/>
+    <path d="M284 308L306 302V347L294 340L285 350Z" fill="#ec754a"/>
+    <path d="M384 247Q351 252 330 294Q363 314 403 277Q411 264 398 252Z" fill="url(#lagoon)"/>
+    <path d="M339 291Q374 296 397 271" stroke="#95d6bf" stroke-width="4"/>
+    <path d="M167 302h19m-55-8 43 3m-41 5 23 2" stroke-width="1.6"/>
+    <g class="pencil">
+      <path d="M66 240L80 222L188 294L201 313L178 310Z" fill="#ffbb49"/>
+      <path d="M66 240L80 222L95 232L81 250Z" fill="#ef876f"/>
+      <path d="M179 309L188 294L201 313Z" fill="#ffdfaa"/>
+      <path d="M192 311l4-6 5 8Z" fill="#153e41"/>
+      <path d="M82 250l13-18M89 254l13-17M110 250L180 298" stroke-width="2"/>
+      <path d="M157 259Q135 235 108 254C76 284 123 310 151 279Q158 271 157 259Z" fill="url(#lagoon)"/>
+      <path d="M104 274Q122 289 146 272" stroke="#a1e6d6" stroke-width="4"/>
+    </g>
+    <path d="M74 319L86 330L185 331L75 323Z" fill="url(#engraving)" stroke="none"/>
+  </svg>
+  </button>
+  <button type="button" class="motion" hidden aria-pressed="true" aria-label={motion} title={motion}>
+    <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="currentColor">
+      <path class="pause" d="M3 2h3v12H3zm7 0h3v12h-3z"/>
+      <path class="play" d="M3 2l11 6-11 6z"/>
+    </svg>
+  </button>
+</div>
+<script>import './whale.ts'</script>

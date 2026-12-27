@@ -39,7 +39,7 @@ const lines = sample.trim().split(/\r?\n\r?\n/).map(block=>block.split(/\r?\n/))
       <div class="intro"><small>{t.eyebrow} <b> / </b> {t.guide}</small>
       <h1>{t.title}</h1><p>{t.intro}</p>
       <div class="actions"><a class="primary" href="#start">{t.start} ↓</a><a href="#demo">{t.demo} →</a></div></div>
-      <Whale/>
+      <Whale motion={t.motion} note={t.note}/>
     </div>
     <div class="layout">
       <aside aria-label={t.toc}><small>{t.toc}</small>{ids.map((id,i)=><a href={'#'+id}><span>0{i+1}</span>{t.sections[i]}</a>)}</aside>

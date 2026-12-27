@@ -42,6 +42,7 @@ for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
   btn.onclick = async () => {
     try {
       await navigator.clipboard.writeText(code.textContent ?? '')
+      document.dispatchEvent(new Event("whale:note"))
       label.textContent = btn.dataset.success!
     } catch {
       window.getSelection()?.selectAllChildren(code)

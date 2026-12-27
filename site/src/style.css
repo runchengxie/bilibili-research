@@ -177,13 +177,10 @@ h1 {
 }
 .scene {
   width: 44%;
-  height: auto;
+  aspect-ratio: 520 / 350;
   max-height: 94%;
-  object-fit: contain;
-  object-position: center bottom;
   position: absolute;
   bottom: 0;
-  z-index: -1;
   right: 1.5%;
 }
 .layout {
@@ -455,4 +452,75 @@ footer a:last-child {
   .code, .timeline { break-inside: avoid; }
   .code, .code > div { background: none; color: black; border: 1px solid #ccc; }
   .modes button[aria-pressed='false'] { display: none; }
+}
+
+.note {
+  padding: 0;
+  outline-offset: -3px;
+}
+.note:disabled { cursor: default; }
+.note:hover { color: var(--text); }
+.note, .note svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.motion {
+  position: absolute;
+  bottom: 8px;
+  right: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.motion svg { vertical-align: middle; }
+.motion[aria-pressed="true"] .play,
+.motion[aria-pressed="false"] .pause,
+.lid, .smile { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .scene[data-running] .pupil {
+    transition: transform 120ms ease-out;
+    transform: translate(var(--look-x, 0px), var(--look-y, 0px));
+  }
+  .scene[data-running] .listener {
+    transform-origin: 242px 260px;
+    transition: transform 350ms ease-out;
+  }
+  .scene[data-running][data-attentive] .listener {
+    transform: translateY(-5px) rotate(-2deg);
+  }
+  .scene[data-attentive] .smile,
+  .scene[data-blinking] .lid { display: block; }
+  .scene[data-running] .open-eye {
+    transition: transform 65ms ease-in;
+  }
+  .scene[data-blinking] .open-eye { transform: scaleY(0); }
+  .scene[data-blinking] .lid { animation: eyelid 135ms linear; }
+  .scene[data-writing] .pencil {
+    transform-origin: 132px 264px;
+    animation: take-note 620ms ease-in-out;
+  }
+  .scene[data-writing] .flukes {
+    transform-origin: 391px 247px;
+    animation: flick 620ms ease-in-out;
+  }
+}
+@keyframes eyelid {
+  0%, 25% { opacity: 0; }
+  50%, 100% { opacity: 1; }
+}
+@keyframes take-note {
+  0%, 100% { transform: none; }
+  22% { transform: translate(-7px, -4px) rotate(-4deg); }
+  40% { transform: translate(-4px, -2px); }
+  60% { transform: translate(1px, -2px) rotate(-3deg); }
+  75% { transform: translate(6px, 1px); }
+}
+@keyframes flick {
+  0%, 100% { transform: none; }
+  35% { transform: rotate(6deg); }
+  70% { transform: rotate(-4deg); }
 }
