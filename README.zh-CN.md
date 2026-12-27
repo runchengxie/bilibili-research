@@ -1,6 +1,6 @@
 # Bilibili Research · 小肥鱼
 
-[English](README.md) · [在线文档](https://runchengxie.github.io/bilibili-research/zh/)
+[English](README.md) · [在线文档](https://runchengxie.com/bilibili-research/zh/)
 
 小肥鱼是一个用来比较 B 站视频的 Codex 技能。给它 BV 号、视频链接、字幕或录音，它会区分讲者的观点和支撑观点的证据。推荐记录保存在本机 SQLite 数据库里。
 
