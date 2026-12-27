@@ -11,16 +11,14 @@
   }
 }
 :root {
-  --bg: light-dark(#fbfcfa, #0d191f);
-  --text: light-dark(#112f37, #e6f5f3);
-  --muted: light-dark(#49616a, #b0c5cb);
-  --teal: light-dark(#006966, #6fe3cc);
-  --border: light-dark(#d9e5e2, #2b4149);
-  --hero: light-dark(#def4ed, #15383e);
-  --panel: light-dark(#f0f5f3, #172a32);
-  --code: light-dark(#112c36, #071217);
-  --action: light-dark(#075e5c, #86e5d1);
-  --active: light-dark(#dbf1eb, #163a3c);
+  --bg: light-dark(#faf9f5, #1c1c1a);
+  --text: light-dark(#201f1c, #f2efe7);
+  --muted: light-dark(#5c5a54, #bdbab2);
+  --accent: light-dark(#95321e, #f6a088);
+  --border: light-dark(#ccc9bf, #4a4a43);
+  --code: light-dark(#242523, #131412);
+  --serif: Georgia, "Times New Roman", "Noto Serif CJK SC", "Songti SC", SimSun, serif;
+  font-variant-numeric: tabular-nums;
 }
 * {
   box-sizing: border-box;
@@ -44,7 +42,7 @@ a {
 }
 a:hover,
 button:hover {
-  color: var(--teal);
+  color: var(--accent);
 }
 button,
 select {
@@ -87,7 +85,8 @@ footer,
 .brand {
   gap: 11px;
   font-weight: 760;
-  letter-spacing: -0.6px;
+  font-family: var(--serif);
+  letter-spacing: -0.5px;
   font-size: 19px;
 }
 nav {
@@ -101,7 +100,7 @@ nav {
 }
 .theme {
   border: 1px solid var(--border);
-  border-radius: 9px;
+  border-radius: 3px;
   padding: 5px 9px;
 }
 select {
@@ -115,21 +114,20 @@ option {
   display: flex;
   position: relative;
   overflow: hidden;
-  margin: 32px 0 54px;
-  border-radius: 24px;
-  background: var(--hero);
+  margin: 16px 0 46px;
+  border-bottom: 1px solid var(--text);
   isolation: isolate;
 }
 .intro {
-  padding: 44px 0 46px 5%;
-  width: 61%;
+  padding: 48px 0 52px;
+  width: 54%;
 }
 small {
   font-size: 12px;
   font-weight: 740;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  color: var(--teal);
+  color: var(--accent);
 }
 small b {
   opacity: 0.4;
@@ -137,20 +135,25 @@ small b {
 }
 h1,
 h2 {
+  font-family: var(--serif);
+  font-weight: 600;
   margin: 0;
   line-height: 1.12;
   letter-spacing: -0.045em;
 }
 h1 {
-  font-size: clamp(36px, 5.3vw, 66px);
+  font-size: clamp(36px, 5.4vw, 70px);
   margin: 12px 0 16px;
 }
 :lang(zh-CN) h1 {
-  letter-spacing: 0.02em;
+  letter-spacing: 0.045em;
+  font-size: clamp(48px, 6.4vw, 80px);
 }
 .intro p {
-  max-width: 495px;
-  font-size: 18px;
+  max-width: 26em;
+  text-wrap: balance;
+  font-family: var(--serif);
+  font-size: 20px;
   line-height: 1.6;
   margin: 0;
   color: var(--muted);
@@ -160,13 +163,13 @@ h1 {
   margin-top: 26px;
   font-size: 15px;
   font-weight: 670;
-  color: var(--teal);
+  color: var(--accent);
 }
 .primary,
 .primary:hover {
   padding: 10px 18px;
-  border-radius: 10px;
-  background: var(--action);
+  border-radius: 3px;
+  background: var(--accent);
   color: var(--bg);
 }
 .primary:hover {
@@ -187,7 +190,7 @@ h1 {
   display: grid;
   grid-template-columns: 23% minmax(0, 1fr);
   gap: 6%;
-  padding: 0 4%;
+  padding-right: 3%;
 }
 aside {
   position: sticky;
@@ -197,29 +200,30 @@ aside {
   gap: 4px;
 }
 aside small {
-  padding: 0 12px 10px;
+  padding: 0 0 10px;
+  border-bottom: 1px solid var(--text);
 }
 aside a {
   font-size: 15px;
   display: flex;
   gap: 14px;
   align-items: center;
-  padding: 8px 12px;
-  border-radius: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
   color: var(--muted);
 }
 aside a span {
   font: 12px monospace;
 }
-.active,
+aside a[aria-current],
 .modes button[aria-pressed='true'] {
-  color: var(--teal);
-  background: var(--active);
+  color: var(--accent);
+  box-shadow: inset 0 -2px var(--accent);
   font-weight: 670;
 }
 h2 {
-  font-size: 32px;
-  letter-spacing: -0.035em;
+  font-size: 34px;
+  letter-spacing: -0.025em;
 }
 p {
   color: var(--muted);
@@ -234,8 +238,8 @@ section + section {
 }
 .code {
   background: var(--code);
-  border-radius: 14px;
-  color: #e1f9ef;
+  border-radius: 3px;
+  color: #faf9f5;
   margin: 20px 0;
   overflow: hidden;
 }
@@ -246,13 +250,13 @@ section + section {
   font:
     13px/1.6 ui-monospace,
     monospace;
-  color: #a9c9ce;
+  color: #d0ccc2;
   overflow-wrap: anywhere;
 }
 .code button {
   gap: 6px;
   padding: 3px;
-  color: #bde9df;
+  color: #ffbca7;
   flex-shrink: 0;
 }
 .code button:hover {
@@ -272,18 +276,19 @@ time {
     monospace;
 }
 .timeline {
-  padding: 20px 24px;
-  border-radius: 14px;
-  background: var(--panel);
+  padding: 14px 0;
+  border-block: 1px solid var(--text);
 }
 .timeline > div {
   display: flex;
   gap: 18px;
-  margin-top: 10px;
+  border-top: 1px solid var(--border);
+  padding-top: 9px;
+  margin-top: 9px;
 }
 time,
 .link {
-  color: var(--teal);
+  color: var(--accent);
   font-weight: 600;
 }
 .modes {
@@ -294,7 +299,7 @@ time,
 .modes button {
   font-size: 14px;
   padding: 6px 12px;
-  border-radius: 8px;
+  border-radius: 2px;
   border: 1px solid var(--border);
 }
 footer {
@@ -356,14 +361,14 @@ footer a:last-child {
   }
   .intro {
     width: 100%;
-    padding: 24px 22px 0;
+    padding: 12px 0 0;
   }
   .scene {
     display: block;
     position: relative;
     width: 100%;
     max-width: 330px;
-    margin: 8px auto 0;
+    margin: 20px auto 0;
     right: auto;
   }
   .layout {
@@ -371,18 +376,19 @@ footer a:last-child {
   }
   aside {
     position: static;
-    display: flex;
-    overflow: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
     margin-bottom: 28px;
     padding-bottom: 6px;
   }
   aside a {
-    white-space: nowrap;
-    padding: 5px 10px;
+    gap: 7px;
+    padding: 8px 0;
+    font-size: 14px;
   }
-  aside small,
-  aside a span {
-    display: none;
+  aside small {
+    grid-column: 1 / -1;
   }
   h1 {
     font-size: clamp(28px, 8vw, 48px);
@@ -392,6 +398,8 @@ footer a:last-child {
   }
   .actions {
     margin-top: 18px;
+    gap: 18px;
+    flex-wrap: wrap;
   }
   .timeline > div {
     display: grid;
@@ -425,7 +433,7 @@ footer a:last-child {
     width: 100%;
   }
   .theme:focus-within {
-    outline: 2px solid var(--teal);
+    outline: 2px solid var(--accent);
   }
   nav {
     gap: 9px;
@@ -436,4 +444,15 @@ footer a:last-child {
   .scene {
     width: 85%;
   }
+}
+
+@media print {
+  :root, :root[data-theme] { color-scheme: light; }
+  header, aside, .actions, .scene, .code button, footer { display: none; }
+  .layout, .hero { display: block; }
+  .intro { width: auto; padding-block: 0 12px; }
+  h2 { break-after: avoid; }
+  .code, .timeline { break-inside: avoid; }
+  .code, .code > div { background: none; color: black; border: 1px solid #ccc; }
+  .modes button[aria-pressed='false'] { display: none; }
 }
