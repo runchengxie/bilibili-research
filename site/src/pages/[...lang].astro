@@ -61,6 +61,6 @@ const lines = sample.trim().split(/\r?\n\r?\n/).map(block=>block.split(/\r?\n/))
       </article>
     </div>
   </main>
-  <footer class="wrap"><a href={repo}>{t.source} ↗</a><a href={repo+'/blob/main/LICENSE'}>MIT</a><a href="#top">{t.top} ↑</a></footer>
+  <footer class="wrap"><a href={repo}>{t.source} ↗</a><a href={repo+'/blob/main/LICENSE'}>MIT</a><a href={repo+'/blob/main/site/src/art/'+(zh?'README.zh-CN.md':'README.md')}>{t.artwork} ↗</a><a href="#top">{t.top} ↑</a></footer>
   <script>import '../controls.ts'</script>
 </body></html>

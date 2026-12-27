@@ -1,68 +1,7 @@
-<svg preserveAspectRatio="xMidYMax meet" class="scene" viewBox="0 0 480 332" aria-hidden="true" fill="none" stroke="#183b53" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
-  <defs>
-    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
-      <path d="M0 0V5" stroke-width="1.5"/>
-    </pattern>
-    <g id="eye">
-      <ellipse rx="10" ry="14" fill="#173f5f"/>
-      <path d="M-7 3Q0 10 7 3Q3 17-5 10Z" fill="#4cc7d1" stroke="none"/>
-      <circle cx="-4" cy="-6" r="4" fill="white" stroke="none"/>
-      <path d="M-15-7Q-4-20 13-10" stroke-width="4"/>
-    </g>
-    <path id="spark" d="M0-9Q0 0 7 0Q0 0 0 9Q0 0-7 0Q0 0 0-9Z"/>
-  </defs>
-  <!-- A paused frame and an audio track -->
-  <circle cx="259" cy="184" r="144" fill="#ffd394" stroke="none"/>
-  <g stroke="currentColor" stroke-width="1.5">
-    <circle cx="259" cy="184" r="156" stroke-dasharray="2 7" opacity=".7"/>
-    <path d="M59 116V81H94M410 81H445V116M445 239V274H410M94 274H59V239"/>
-    {Array.from({length:79},(_,i)=><path d={`M${33+i*5} 194v${3+(1+Math.sin(i*.65))*13+Math.cos(i*4)*2}`} opacity=".65"/>)}
-    <use href="#spark" x="124" y="66"/><use href="#spark" x="412" y="148"/>
-    <circle cx="394" cy="119" r="4"/><circle cx="106" cy="101" r="4"/>
-  </g>
-  <!-- Hair, flukes and sailor jacket -->
-  <path fill="#285a82" d="M161 147Q174 65 276 78Q351 86 354 182C350 228 401 245 414 213Q417 256 374 257Q395 270 420 262Q395 303 317 278L176 279Q117 291 95 246Q121 261 146 235Q122 239 113 221Q152 231 161 147Z"/>
-  <path d="M324 202Q356 270 396 266M339 218Q358 252 381 250M122 267Q153 271 171 247" stroke="#a3e9ee" stroke-width="2"/>
-  <path d="M287 73C291 44 314 32 343 40Q337 64 308 66Q330 75 323 102Z" fill="#478cc4"/>
-  <path d="M190 243Q151 249 132 332H373Q360 255 302 237L249 223Z" fill="#fdf7e7"/>
-  <path d="M189 242L243 303L314 244L296 229L242 254L208 229Z" fill="#387dae"/>
-  <path d="M202 245L243 287L300 241" stroke="#fff8ec"/>
-  <path d="M231 284L210 324L234 318L244 295L256 329L275 322L253 283Z" fill="#f58362"/>
-  <!-- Whale hood -->
-  <g transform="rotate(-7 243 160)">
-    <path d="M151 177C111 153 108 126 120 101Q133 124 163 126M336 124Q367 124 384 95Q397 139 340 175" fill="#3989b9"/>
-    <path d="M145 181C114 68 185 36 248 41C325 41 368 97 348 180Q250 230 145 181Z" fill="#4f9dcc"/>
-    <path d="M152 124C170 75 205 57 246 58M263 58L276 61" stroke="#b1ecf6" stroke-width="5"/>
-    <path d="M309 69Q359 105 340 168L315 145Z" fill="url(#hatch)" stroke="none"/>
-    <path d="M233 42Q217 15 204 31M244 36Q246 15 264 18" stroke="currentColor" stroke-width="4"/>
-    <path d="M177 126Q233 74 307 119L341 160L325 193H162L149 163Z" fill="#fff9e9"/>
-    <circle cx="178" cy="107" r="6" fill="#183b53"/><circle cx="311" cy="107" r="6" fill="#183b53"/>
-    <path d="M226 89Q239 102 256 89"/>
-    <path d="M164 118l-3 5m11-4l-3 5m150-3l3 5m5-8l3 5" stroke="#ffb69e" stroke-width="3"/>
-    <!-- Fringe and face -->
-    <path d="M167 171C164 114 202 109 239 108Q319 108 320 174C320 221 281 251 239 251C192 251 168 221 167 171Z" fill="#fff1df"/>
-    <path d="M168 202Q142 149 184 122C215 98 282 101 309 134Q336 162 307 211L297 165Q272 154 265 130Q260 153 271 166Q236 159 224 130Q220 154 188 165L200 143Q177 163 168 202Z" fill="#285a82"/>
-    <path d="M188 135Q199 121 214 120M232 119Q237 136 249 142M282 134L292 145" stroke="#79cddd" stroke-width="3"/>
-    <use href="#eye" x="205" y="186"/><use href="#eye" x="273" y="186"/>
-    <path d="M229 216Q238 225 249 215" stroke-width="2.7"/>
-    <path d="M182 204l-3 5m10-5l-3 5m10-5l-3 5m90-5l-3 5m10-5l-3 5m10-5l-3 5" stroke="#f68f79"/>
-    <g fill="#f9b262">
-      <rect x="143" y="158" width="30" height="51" rx="14"/>
-      <rect x="307" y="158" width="30" height="51" rx="14"/>
-    </g>
-    <path d="M153 170V195M326 170V195M318 209C320 234 296 241 270 234"/>
-    <rect x="259" y="229" width="18" height="9" rx="4" fill="#183b53"/>
-  </g>
-  <!-- Pencil, hand and open transcript -->
-  <path d="M132 284L100 224L99 209L112 218L148 281Z" fill="#ffb25c"/>
-  <path d="M101 224L112 218M100 210L104 215"/>
-  <path d="M120 304C109 292 100 278 110 273Q105 263 116 261Q118 250 132 258L151 273Q158 258 165 269Q171 283 157 305Z" fill="#fff1df"/>
-  <path d="M116 261L130 271M110 273L124 282"/>
-  <path d="M93 332L119 291L162 301L167 332" fill="#4899bf"/>
-  <path d="M110 305L161 318" stroke="#fff8ec" stroke-width="5"/>
-  <path d="M153 288Q198 282 242 307Q288 281 343 284L329 339H165Z" fill="#fffbed"/>
-  <path d="M242 307V332M169 300L224 315M170 308L212 320M262 311L321 296M263 319L306 308" stroke-width="1.4"/>
-  <path d="M329 333L345 293Q355 281 364 291L386 332" fill="url(#hatch)"/>
-  <path d="M326 318C311 311 310 303 323 300Q313 290 330 288Q347 277 354 292Q367 312 349 322Z" fill="#fff1df"/>
-  <path d="M323 300L336 299M330 288L340 290"/>
-</svg>
+---
+import { Image } from 'astro:assets'
+import whale from './art/whale.png'
+---
+<Image class="scene" src={whale} alt="" width={960} widths={[480, 720, 960]}
+  sizes="(max-width: 740px) min(80vw, 330px), min(40vw, 480px)"
+  format="webp" quality={87} loading="eager" fetchpriority="high" />
