@@ -29,3 +29,7 @@ FFmpeg handles local media. OpenAI transcription and frame OCR are on by default
 [Setup, commands and privacy](docs/usage.md) · [Skill instructions](src/skills/bilibili-research/SKILL.md) · [MIT license](LICENSE)
 
 Inspired by [interest tracking](https://github.com/mochi-fish/dsh-fish), [selection](https://github.com/Alterssss/dsh-bili-whale) and [offline operation](https://github.com/minedalang/dsh-dafeiyu-life). No upstream plugin code is bundled.
+
+## Local follow-up
+
+Run `node src/review.ts evidence.json 'Did they mention "trial"?' 'Where?' '"delivery"?'` on an authorized export with BV metadata. This searches literal phrases in subtitles, transcripts and OCR. Where refers to the last match. Empty results indicate insufficient evidence, especially with a sampling limit. Each exports array item can be saved as a separate Research Desk JSON file. No player, network or cloud model runs. Open timestamp links manually subject to platform terms.

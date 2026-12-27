@@ -29,3 +29,7 @@
 [安装、命令和隐私说明](docs/usage.zh-CN.md) · [技能说明](src/skills/bilibili-research/SKILL.md) · [MIT 许可](LICENSE)
 
 设计参考了[兴趣记录](https://github.com/mochi-fish/dsh-fish)、[选片](https://github.com/Alterssss/dsh-bili-whale)和[离线运行](https://github.com/minedalang/dsh-dafeiyu-life)。未引入上游插件代码。
+
+## 本地追问
+
+对带 BV 信息的授权文件运行 `node src/review.ts evidence.json '有没有提到「送样」？' '在哪？' '那「量产」呢？'`。按字面短语检索字幕、转写和画面文字，位置追问沿用上一次命中。未命中表示证据不足，尤其要看取样上限。可将 exports 数组中的每项单独保存为 Research Desk JSON 文件。命令不播放、不联网、不调用云模型。请按平台条款手动打开时间码链接。
