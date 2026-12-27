@@ -55,6 +55,8 @@ export const catalog = {
     more: 'Full command reference and Ego setup',
     source: 'Source code',
     artwork: 'Cover credits',
+    motion: 'Whale animation',
+    note: 'Ask the whale to jot down a note',
     top: 'Back to top',
   },
   zh: {
@@ -112,6 +114,8 @@ export const catalog = {
     more: '完整命令与 Ego 设置',
     source: '查看源码',
     artwork: '封面署名',
+    motion: '小鲸鱼动画',
+    note: '让小鲸鱼记一笔',
     top: '回到顶部',
   },
 } as const
