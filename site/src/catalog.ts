@@ -56,7 +56,7 @@ export const catalog = {
     source: 'Source code',
     artwork: 'Cover credits',
     motion: 'Cover animation',
-    note: 'Make the whale girl wink',
+    note: 'Make the whale girl wink · tap three times for a surprise',
     top: 'Back to top',
   },
   zh: {
@@ -115,7 +115,7 @@ export const catalog = {
     source: '查看源码',
     artwork: '封面署名',
     motion: '封面动画',
-    note: '让鲸鱼娘眨眨眼',
+    note: '让鲸鱼娘眨眨眼，连按三次有彩蛋',
     top: '回到顶部',
   },
 } as const

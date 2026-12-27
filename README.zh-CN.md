@@ -2,6 +2,8 @@
 
 [English](README.md) · [在线文档](https://runchengxie.com/bilibili-research/zh/)
 
+[对照两份字幕](https://runchengxie.com/bilibili-research/zh/#desk) · [复核一条预测](docs/forecast.zh-CN.md)
+
 小肥鱼是一个用来比较 B 站视频的 Codex 技能。给它 BV 号、视频链接、字幕或录音，它会区分讲者的观点和支撑观点的证据。推荐记录保存在本机 SQLite 数据库里。
 
 仅凭链接有时只能拿到标题和简介。工具会读取公开页面和页面直接提供的字幕。有些页面列出了字幕语言，却没有提供字幕正文。这时可以补充自己的字幕或有权使用的媒体文件。工具不会绕过登录限制或自动播放视频。

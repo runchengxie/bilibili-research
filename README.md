@@ -2,6 +2,8 @@
 
 [简体中文](README.zh-CN.md) · [Documentation](https://runchengxie.com/bilibili-research/)
 
+[Compare transcripts](https://runchengxie.com/bilibili-research/#desk) · [Check a dated forecast](docs/forecast.md)
+
 A Codex skill for comparing Bilibili videos. Give it a BV link, a subtitle file or a recording. It separates the speaker's claims from the evidence and keeps recommendations in a local SQLite library.
 
 **A link can return metadata only.** The tool reads public page data and any directly exposed captions. Bilibili often lists languages without providing the text. In that case supply your own captions or authorized media. There is no login bypass or automatic playback.
