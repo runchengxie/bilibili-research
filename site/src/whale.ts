@@ -14,15 +14,17 @@ try { enabled = localStorage.getItem(storageKey) !== 'yes' } catch {}
 
 function nextBlink() {
   blinkTimer = window.setTimeout(() => {
+    if (scene.hasAttribute('data-writing')) return nextBlink()
     scene.toggleAttribute('data-blinking', true)
     blinkTimer = window.setTimeout(() => {
       scene.removeAttribute('data-blinking')
       nextBlink()
-    }, 135)
+    }, 160)
   }, 3400 + Math.random() * 4200)
 }
 
 function rest() {
+  scene.removeAttribute('data-looking')
   scene.removeAttribute('data-attentive')
   scene.style.removeProperty('--look-x')
   scene.style.removeProperty('--look-y')
@@ -34,16 +36,17 @@ function look(event: PointerEvent) {
   const matrix = picture.getScreenCTM()
   if (!matrix || !matrix.a || !matrix.d) return
   const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse())
-  const dx = point.x - 205
-  const dy = point.y - 175
+  const dx = point.x - 692
+  const dy = point.y - 494
   const distance = Math.hypot(dx, dy)
-  const scale = 8 / Math.max(distance, 100)
+  const scale = 8 / Math.max(distance, 300)
+  scene.toggleAttribute('data-looking', true)
   scene.style.setProperty('--look-x', dx * scale + 'px')
-  scene.style.setProperty('--look-y', dy * scale + 'px')
-  scene.toggleAttribute('data-attentive', distance < 155)
+  scene.style.setProperty('--look-y', dy * scale * 0.48 + 'px')
+  scene.toggleAttribute('data-attentive', distance < 320)
 }
 
-function writeNote() {
+function wink() {
   if (!running || scene.hasAttribute('data-writing')) return
   scene.toggleAttribute('data-writing', true)
   noteTimer = window.setTimeout(() => scene.removeAttribute('data-writing'), 650)
@@ -81,9 +84,9 @@ note.addEventListener('click', () => {
   scene.toggleAttribute('data-attentive', true)
   clearTimeout(touchTimer)
   touchTimer = window.setTimeout(rest, 950)
-  writeNote()
+  wink()
 })
-document.addEventListener('whale:note', writeNote)
+document.addEventListener('whale:note', wink)
 document.documentElement.addEventListener('pointerleave', rest)
 window.addEventListener('blur', rest)
 document.addEventListener('visibilitychange', sync)
