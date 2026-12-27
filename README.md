@@ -1,6 +1,6 @@
 # Bilibili Research · 小肥鱼
 
-[简体中文](README.zh-CN.md) · [Documentation](https://runchengxie.github.io/bilibili-research/)
+[简体中文](README.zh-CN.md) · [Documentation](https://runchengxie.com/bilibili-research/)
 
 A Codex skill for comparing Bilibili videos. Give it a BV link, a subtitle file or a recording. It separates the speaker's claims from the evidence and keeps recommendations in a local SQLite library.
 

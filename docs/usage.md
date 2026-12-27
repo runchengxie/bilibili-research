@@ -48,4 +48,4 @@ See the [JSON command contract](../src/skills/bilibili-research/SKILL.md) for lo
 
 ## Documentation site
 
-Run `npm run docs:dev` from the repository root for the Astro preview. Use `npm run docs:build` to generate `site/dist`. Pages and translations live in `site/src`, with build settings in `config`. GitHub Actions publishes the [documentation site](https://runchengxie.github.io/bilibili-research/) on updates to main.
+Run `npm run docs:dev` from the repository root for the Astro preview. Use `npm run docs:build` to generate `site/dist`. Pages and translations live in `site/src`, with build settings in `config`. GitHub Actions publishes the [documentation site](https://runchengxie.com/bilibili-research/) on updates to main.

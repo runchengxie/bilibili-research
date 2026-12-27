@@ -48,4 +48,4 @@ Windows 用户可安装 Ego，在 `CONFIG_ROOT/projects/bilibili-research/ego.js
 
 ## 文档站
 
-在仓库根目录运行 `npm run docs:dev` 预览 Astro 站点，运行 `npm run docs:build` 生成 `site/dist`。页面和中英文文案放在 `site/src`，构建配置放在 `config`。主分支更新后，GitHub Actions 将静态文件发布到[文档站](https://runchengxie.github.io/bilibili-research/zh/)。
+在仓库根目录运行 `npm run docs:dev` 预览 Astro 站点，运行 `npm run docs:build` 生成 `site/dist`。页面和中英文文案放在 `site/src`，构建配置放在 `config`。主分支更新后，GitHub Actions 将静态文件发布到[文档站](https://runchengxie.com/bilibili-research/zh/)。

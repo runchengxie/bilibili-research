@@ -15,6 +15,7 @@ const lines = sample.trim().split(/\r?\n\r?\n/).map(block=>block.split(/\r?\n/))
 <head>
   <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>{t.guide} · Bilibili Research</title>
+  <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}/>
   <meta name="description" content={t.intro}/>
   <link rel="icon" href={base+'mark.svg'}/>
   <script is:inline>
