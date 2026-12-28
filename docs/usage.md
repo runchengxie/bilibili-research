@@ -28,6 +28,22 @@ node src/skills/bilibili-research/scripts/media.ts talk.mp4 --language zh --no-f
 - For default cloud processing use `OPENAI_API_KEY` or a private `CONFIG_ROOT/shared/openai.json` containing `{"api_key": ""}` with the key filled in. Restrict access to your account. An environment key takes precedence. Only use material you may share. Use `--offline` for local files or cached captions only, pairing video with captions or `--frames-only`. By default gpt-transcribe receives audio in roughly 30-second chunks when subtitles are absent. Timestamps mark chunks and words may be split. Optional `--glossary` supplies context. Unless disabled, gpt-5.4-mini receives sampled frames even when subtitles exist. Each request may cost money. Codex separately processes material you bring into chat.
 - Each review writes timeline.txt, evidence.json and any frames under `DATA_ROOT/bilibili-research/evidence`. Remove private outputs when no longer needed. History stays in library.sqlite. Existing installations reuse the old bigfattyfish directory when the new directory does not exist, independently for data and Ego settings. Avoid creating both.
 
+### Optional Chinese AI captions in BrowserOS Neo
+
+With explicit permission for one video, use this after a public caption miss. Opening the page may affect viewing history. No extension or cookie export is needed.
+
+```sh
+node src/skills/bilibili-research/scripts/player.js BV1234567890
+```
+
+Run the printed script in BrowserOS Neo. It pauses site autoplay in a dedicated tab, selects the visible `ai-zh` track and listens for the player’s subtitle response for up to eight seconds. It closes the tab after the attempt. Start with subtitles off. Stop on a login prompt, challenge, missing track or unsupported player. Save the returned JSON privately outside Git, then import it offline.
+
+```sh
+node src/skills/bilibili-research/scripts/media.ts BV1234567890 --offline --player-json "$HOME/data/capture.json" --data-root "$HOME/data"
+```
+
+Use the same video and part in both commands. The importer checks the identifiers, refuses an existing zh cache entry and records origin `player`. AI captions may omit speech or misread figures. Burned-in text is unsupported.
+
 ### Reuse captions by video
 
 Check the video, part and language before importing a file. Substitute your own ID and file for this offline import, offline lookup and normal lookup.

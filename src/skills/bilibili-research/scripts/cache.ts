@@ -9,7 +9,7 @@ type Cue = {start_ms:number,end_ms:number,text:string}
 type Entry = {
   metadata:Video | Metadata
   language:string
-  origin:'public' | 'import'
+  origin:'public' | 'import' | 'player'
   saved_at:string
   segments:Cue[]
 }
@@ -29,7 +29,7 @@ export function subtitleCache(root:string, ref:Video, language='zh') {
         const entry:Entry = JSON.parse(raw)
         const m = entry.metadata
         if (entry.language !== language || m.bv !== ref.bv || m.part !== ref.part ||
-            m.url !== ref.url || !['public','import'].includes(entry.origin) ||
+            m.url !== ref.url || !['public','import','player'].includes(entry.origin) ||
             !Number.isFinite(Date.parse(entry.saved_at)) || !Array.isArray(entry.segments) ||
             !entry.segments.length || entry.segments.some((s,i,a) =>
               !Number.isSafeInteger(s.start_ms) || !Number.isSafeInteger(s.end_ms) ||

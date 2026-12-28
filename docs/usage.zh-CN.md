@@ -28,6 +28,22 @@ node src/skills/bilibili-research/scripts/media.ts talk.mp4 --language zh --no-f
 - 云端功能可读取 `OPENAI_API_KEY`，也可以把密钥按 `{"api_key": ""}` 填入仅本人可访问的 `CONFIG_ROOT/shared/openai.json`。环境变量优先。仅处理有权分享的材料。默认开启云端分析。加 `--offline` 后只读取本地文件或字幕缓存，视频需配字幕或加 `--frames-only`。默认模式下如果没有字幕，工具会将音频按约 30 秒一段发给 gpt-transcribe。时间戳只标记分段，切分处可能丢字。可用 `--glossary` 提供术语。除非明确关闭，即使已有字幕，工具也会把采样画面发给 gpt-5.4-mini。每次请求都可能收费。读入对话的内容另由 Codex 处理。
 - 每次分析将 timeline.txt、evidence.json 和截图存入 `DATA_ROOT/bilibili-research/evidence`，不再需要时可自行清理。历史保存在 library.sqlite。若新目录不存在，工具会继续使用原来的 bigfattyfish 目录。数据和 Ego 配置分别判断，避免新旧目录同时存在。
 
+### 用 BrowserOS Neo 读取中文 AI 字幕（可选）
+
+公开页面未提供字幕时，经用户授权，可对指定的视频使用当前浏览器会话。打开页面可能留下观看记录。无需安装扩展或导出 Cookie。
+
+```sh
+node src/skills/bilibili-research/scripts/player.js BV1234567890
+```
+
+在 BrowserOS Neo 中运行输出的脚本。它会在专用标签页暂停网站自动播放，选择可见的 `ai-zh` 轨道，最多等待 8 秒接收播放器加载的字幕，随后关闭标签页。初始字幕应处于关闭状态。遇到登录提示、验证、缺少轨道或播放器不兼容时停止。将返回的 JSON 私下保存到 Git 仓库外，再离线导入。
+
+```sh
+node src/skills/bilibili-research/scripts/media.ts BV1234567890 --offline --player-json "$HOME/data/capture.json" --data-root "$HOME/data"
+```
+
+两条命令使用同一视频和分集。导入时会核对标识，拒绝覆盖现有中文缓存，并标记来源为 `player`。AI 字幕可能漏字或误识别数字。暂不支持压在画面里的字幕。
+
 ### 按视频复用字幕
 
 先核对字幕对应的 BV 号、分集和语言。下面用同一分集演示离线导入、离线读取和普通查询。请换成自己的视频和文件。

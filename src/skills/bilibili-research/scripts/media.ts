@@ -38,7 +38,7 @@ function flags(args:string[]) {
   const {positionals,values:v} = parseArgs({args,allowPositionals:true,options:{
     'data-root':{type:'string',default:process.env.DATA_ROOT},
     'config-root':{type:'string',default:process.env.CONFIG_ROOT},
-    subtitle:{type:'string'}, media:{type:'string'}, language:{type:'string'}, glossary:{type:'string'},
+    'player-json':{type:'string'}, subtitle:{type:'string'}, media:{type:'string'}, language:{type:'string'}, glossary:{type:'string'},
     interval:{type:'string',default:'20'},limit:{type:'string',default:'60'},
     'frames-only':{type:'boolean'},'no-frames':{type:'boolean'},'no-ocr':{type:'boolean'},
     cloud:{type:'boolean'}, offline:{type:'boolean'}, 'metadata-only':{type:'boolean'},
@@ -117,8 +117,14 @@ export async function prepare(args:string[]) {
   if (opts.refresh && (opts.offline || opts.subtitle)) throw Error('invalid_refresh')
   if (remote && opts.offline && !cacheable) throw Error('offline_requires_local_file')
   const cache = ref && cacheable ? subtitleCache(storage(opts['data-root'] ?? ''),ref,opts.language) : undefined
+  const player = opts['player-json']
+  if (player !== undefined) {
+    if (!player || !opts.offline || !cache || opts.subtitle || (opts.language ?? 'zh') !== 'zh')
+      throw Error('invalid_player_request')
+    if (cache.read()) throw Error('player_cache_exists')
+  }
   const hit = opts.refresh || opts.subtitle ? undefined : cache?.read()
-  if (ref && opts.offline && !hit && !opts.subtitle) throw Error('subtitle_cache_miss')
+  if (ref && opts.offline && !hit && !opts.subtitle && !player) throw Error('subtitle_cache_miss')
   const page = ref && !hit && !opts.offline ? await inspect(opts.input,opts.language) : undefined
   const metadata = hit?.metadata ?? page?.metadata ?? ref
   if (opts['metadata-only']) {
@@ -130,7 +136,7 @@ export async function prepare(args:string[]) {
   const file = ref ? opts.media && local(opts.media,media) : local(opts.input,[...media,...subs])
   const standalone = file && subs.includes(ext(file))
   if (standalone && opts.subtitle) throw Error('expected_media')
-  const sidecar = opts.subtitle ? local(opts.subtitle,subs) : standalone ? file : undefined
+  const sidecar = player ? local(player,['.json']) : opts.subtitle ? local(opts.subtitle,subs) : standalone ? file : undefined
   const publicText = !sidecar && !opts['frames-only'] ? await page?.captions() : undefined
   const usePublicAudio = opts.cloud && page?.metadata.public_audio && !page.otherLanguageOnly &&
     !opts['frames-only'] && !opts['captions-only'] && !opts.refresh
@@ -145,7 +151,14 @@ export async function prepare(args:string[]) {
     let segments:ReturnType<typeof cue>[] = []
     if (hit || sidecar || publicText) {
       source = 'subtitle'
-      segments = hit?.segments ?? (sidecar ? subtitle(sidecar) : captions(publicText!,true))
+      if (player && sidecar) {
+        const data = JSON.parse(readFileSync(sidecar,'utf8'))
+        if (data?.bv !== ref?.bv || data.part !== ref?.part || data.track !== 'ai-zh' ||
+            !Array.isArray(data.body) || data.body.some((row:Record<string,unknown>) =>
+              !Number.isFinite(row?.from) || !Number.isFinite(row?.to)))
+          throw Error('invalid_player_capture')
+        segments = captions(JSON.stringify(data),true)
+      } else segments = hit?.segments ?? (sidecar ? subtitle(sidecar) : captions(publicText!,true))
     } else if (!opts['frames-only']) {
       source = 'asr'
       const audio = file || join(tmp,'audio.m4a')
@@ -159,7 +172,7 @@ export async function prepare(args:string[]) {
       ? await sample(file,folder,opts) : {frames:[],truncated:false}
     if (!segments.length && !frames.length) throw Error('no_evidence')
     const entry = hit ?? (source === 'subtitle' && metadata ?
-      cache?.save(metadata,sidecar ? 'import' : 'public',segments) : undefined)
+      cache?.save(metadata,player ? 'player' : sidecar ? 'import' : 'public',segments) : undefined)
     const subtitle_cache = entry && {hit:!!hit,origin:entry.origin,language:entry.language,saved_at:entry.saved_at}
     const data = {input:file ? basename(file) : metadata?.bv, metadata,source,subtitle_cache,
       subtitle:sidecar ? basename(sidecar) : undefined,segments,frames,sample_limit_reached:truncated,
